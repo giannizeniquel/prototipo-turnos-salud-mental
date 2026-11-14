@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turnos Salud Mental - Hospital Perrando | Prototipo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <p class="eyebrow">Hospital Dr. Julio C. Perrando • Resistencia, Chaco</p>
+      <h1>Turnos Salud Mental</h1>
+      <p class="subtitle">Prototipo navegable — flujo Paciente / Administrativo / Profesional</p>
+    </div>
+    <span class="badge-proto">PROTOTIPO • DATOS DE EJEMPLO</span>
+    
+  </div>
+</header>
+
+<main class="container">
+  <div class="alert-proto">
+    <strong>Esto es un boceto, no el sistema real.</strong>
+    <span>Los datos son inventados (Gianni, Dra. X, orden SM-8472). No guarda nada, no pide login, no se conecta a Tu Gobierno Digital.</span>
+  </div>
+
+  <section class="hero">
+    <h2>¿Cómo querés entrar hoy?</h2>
+    <p>Elegí un rol para ver el mismo caso desde los 3 lados: Gianni saca turno, la administrativa lo gestiona, la Dra. X lo atiende.</p>
+    <div class="case-card">
+      <div><span class="label">Caso de ejemplo</span><strong>Gianni • Orden SM-8472 • Bloque Jueves 20/11, 13 a 16hs • Protocolo 2026-11873</strong></div>
+      <span class="chip">Mismo caso en los 3 roles</span>
+    </div>
+  </section>
+
+  <section class="roles">
+    <a class="role-card paciente" href="paciente.html">
+      <span class="role-icon">🧑</span>
+      <span class="role-tag">Soy paciente</span>
+      <h3>Paciente</h3>
+      <p>Ver mis órdenes, sacar turno en un bloque, ver mi turno confirmado.</p>
+      <ul>
+        <li>1 orden vigente, vence en 5 días</li>
+        <li>Bloque Jueves 20/11, 13hs — quedan 4 cupos</li>
+      </ul>
+      <span class="btn">Entrar como Gianni →</span>
+    </a>
+
+    <a class="role-card admin" href="administrativo.html">
+      <span class="role-icon">🗂️</span>
+      <span class="role-tag">Soy administrativa</span>
+      <h3>Administrativa</h3>
+      <p>Revisar solicitudes, aprobar órdenes, ver agenda por bloques y cupos.</p>
+      <ul>
+        <li>Bandeja: 3 solicitudes pendientes</li>
+        <li>Agenda: Jueves 13hs, 9 de 12 cupos</li>
+      </ul>
+      <span class="btn">Entrar como Administrativa →</span>
+    </a>
+
+    <a class="role-card prof" href="profesional.html">
+      <span class="role-icon">🩺</span>
+      <span class="role-tag">Soy profesional</span>
+      <h3>Profesional</h3>
+      <p>Ver lista del día, atender, generar orden con QR y dejarla abierta.</p>
+      <ul>
+        <li>Lista de hoy: 12 pacientes citados a las 13hs</li>
+        <li>Orden nueva: SM-8472 con QR</li>
+      </ul>
+      <span class="btn">Entrar como Dra. X →</span>
+    </a>
+  </section>
+
+  <section class="how">
+    <h3>Cómo mostrarlo en la reunión con la jefa — 5 minutos</h3>
+    <ol>
+      <li><strong>1 min — Profesional:</strong> Atender a Gianni, generar orden SM-8472 con QR.</li>
+      <li><strong>2 min — Paciente:</strong> Gianni ve su orden vigente y saca turno Jueves 13hs.</li>
+      <li><strong>2 min — Administrativa:</strong> Aprueba, ve bandeja y agenda por bloques.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <p>Prototipo v1 • Vanilla HTML/CSS/JS • Sin base de datos • Sin autenticación • Para GitHub Pages</p>
+    <p>Próximo paso: si se aprueba el flujo, se construye el sistema real en Symfony + PostgreSQL integrado a TGD.</p>
+
+  </footer>
+</main>
+<script src="app.js"></script>
+<button onclick="SM.reset()" style="display:block;margin:20px auto;background:none;border:0;color:#667085;text-decoration:underline;cursor:pointer">Resetear prototipo a datos iniciales</button>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paciente - Turnos Salud Mental | Prototipo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <p class="eyebrow">Hospital Perrando • Salud Mental</p>
+      <h1>Hola, Gianni</h1>
+      <p class="subtitle">DNI 33.456.789 • Paciente</p>
+    </div>
+    <span class="badge-proto">PROTOTIPO</span>
+  </div>
+</header>
+
+<main class="container">
+  <a class="back" href="index.html">← Cambiar de rol</a>
+
+  <div class="alert-proto"><strong>Datos de ejemplo.</strong><span>Este prototipo no guarda nada. Si apretás un botón, solo simula el paso siguiente.</span></div>
+
+  <section class="hero">
+    <h2>Mis órdenes y turnos</h2>
+    <p>Acá ves tus órdenes de Salud Mental y tus turnos. Lo importante está en grande, el código chiquito es para la administrativa.</p>
+  </section>
+
+  <div class="kpis">
+    <div class="kpi"><b>1</b><span>Orden vigente</span></div>
+    <div class="kpi"><b>1</b><span>Turno confirmado</span></div>
+    <div class="kpi"><b>5 días</b><span>Para que venza tu orden</span></div>
+    <div class="kpi"><b>Jueves 20/11</b><span>13hs • Dra. X</span></div>
+  </div>
+
+  <!-- ORDEN VIGENTE -->
+  <section class="card">
+    <div class="row" style="border:0;padding-top:0">
+      <h3>Tenés 1 orden para sacar turno</h3>
+      <span class="badge green">VIGENTE</span>
+    </div>
+    <p><strong>Con tu psicóloga — Dra. X</strong><br>Te la dio el 10/11 en consulta. Vence el 17/11. Con esta orden podés sacar turno.</p>
+    <p style="color:#667085;font-size:13px">Código para la administrativa: SM-8472 • Derivación: Primera vez</p>
+    <div style="display:grid;gap:10px">
+      <button id="btn-sacar" class="btn-primary" onclick="document.getElementById('sacar-turno').classList.remove('hidden'); this.textContent='Elegí un bloque abajo ↓';">Sacar turno con esta orden →</button>
+      <button class="btn-secondary" onclick="alert('Prototipo: acá se vería el detalle de la orden con QR y código SM-8472.')">Ver detalle y QR de la orden</button>
+    </div>
+  </section>
+
+  <!-- SACAR TURNO -->
+  <section class="card hidden" id="sacar-turno">
+    <h3>Elegí cuándo querés ir</h3>
+    <p>Todos los pacientes de un turno llegan a la misma hora. La profesional los llama por orden de prioridad. No es un horario exacto, es un bloque.</p>
+
+    <label><input type="radio" name="bloque" checked style="width:auto"> <strong>Jueves 20/11 — 13 a 16hs — Dra. X</strong> <span class="badge green"><span id="cupos-jueves">Quedan 4 cupos</span></span></label>
+    <label><input type="radio" name="bloque" style="width:auto"> <strong>Martes 25/11 — 13 a 16hs — Dra. X</strong> <span class="badge yellow">Quedan 2 cupos</span></label>
+    <label><input type="radio" name="bloque" style="width:auto"> <strong>Jueves 27/11 — 8 a 11hs — Dr. Y</strong> <span class="badge blue">Quedan 8 cupos</span></label>
+
+    <label>¿Querés agregar una nota? (opcional)</label>
+    <input type="text" placeholder="Ej: Prefiero a la mañana porque trabajo a la tarde">
+
+    <button class="btn-success" style="margin-top:14px" onclick="SM.confirmarTurno()">Confirmar turno Jueves 20/11, 13hs</button>
+    <p style="color:#667085;font-size:13px">Al confirmar, no se guarda nada real. Es simulación del prototipo.</p>
+  </section>
+
+  <!-- CONFIRMADO -->
+  <section class="card hidden" id="confirmado">
+    <div class="success">
+      <h3 style="margin:0">✅ Turno confirmado</h3>
+      <p><strong>Jueves 20/11 — 13hs — Dra. X — Salud Mental</strong><br>Llegá a las 13hs con DNI y orden SM-8472. Te van a llamar por orden de prioridad.</p>
+      <p><strong>Protocolo: 2026-11873</strong> • Guardalo o mostrá esta pantalla en mesa de entrada.</p>
+      <div class="qr-box"><div class="qr">▦</div><p style="margin:4px 0 0"><strong>QR de tu turno</strong><br><span style="color:#667085">2026-11873 • SM-8472</span></p></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+      <button class="btn-secondary" onclick="alert('Prototipo: acá se cancelaría el turno y liberaría el cupo.')">Cancelar turno</button>
+      <button class="btn-secondary" onclick="alert('Prototipo: acá se reprogramaría a otro bloque.')">Cambiar día</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="orden-nueva-paciente"><h3>🆕 Nueva orden de la Dra. X</h3><p><strong>Orden SM-8490 — Vigente hasta 20/12</strong><br>La Dra. X te generó esta orden en tu última consulta. Ya podés usarla para sacar otro turno.</p><span class="badge green">VIGENTE</span></section>
+  <!-- HISTORIAL -->
+  <section class="card">
+    <h3>Mis órdenes anteriores</h3>
+    <div class="row"><div><strong>Orden SM-8201</strong><br><span style="color:#667085">12/09 • Dra. X • Usada el 18/09</span></div><span class="badge blue">USADA</span></div>
+    <div class="row"><div><strong>Orden SM-7990</strong><br><span style="color:#667085">02/08 • Dr. Y • Venció sin usar</span></div><span class="badge red">VENCIDA</span></div>
+    <div class="row"><div><strong>Orden SM-8472</strong><br><span style="color:#667085">10/11 • Dra. X • Vigente hasta 17/11</span></div><span class="badge green">VIGENTE</span></div>
+  </section>
+
+  <footer><p>Prototipo • <a href="index.html" style="text-decoration:underline">Volver a elegir rol</a> • Próximo: ver como Administrativa y como Profesional el mismo caso.</p></footer>
+</main>
+<script src="app.js"></script>
+<button onclick="SM.reset()" style="display:block;margin:20px auto;background:none;border:0;color:#667085;text-decoration:underline;cursor:pointer">Resetear prototipo a datos iniciales</button>
+</body>
+</html>

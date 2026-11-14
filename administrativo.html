@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administrativa - Turnos Salud Mental | Prototipo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <p class="eyebrow">Hospital Perrando • Salud Mental</p>
+      <h1>Hola, María — Administrativa</h1>
+      <p class="subtitle">Mesa de entrada • Bandeja de solicitudes</p>
+    </div>
+    <span class="badge-proto">PROTOTIPO</span>
+  </div>
+</header>
+
+<main class="container">
+  <a class="back" href="index.html">← Cambiar de rol</a>
+  <div class="alert-proto"><strong>Datos de ejemplo.</strong><span>Bandeja inventada. En el sistema real acá entrarían las solicitudes de WhatsApp.</span></div>
+
+  <section class="hero">
+    <h2>Bandeja + Agenda</h2>
+    <p>Acá se resuelve lo que hoy llega por WhatsApp: se aprueba, se rechaza, se reprograma. Y se ve la agenda por bloques, no por horarios exactos.</p>
+  </section>
+
+  <div class="kpis">
+    <div class="kpi"><b>3</b><span>Solicitudes pendientes</span></div>
+    <div class="kpi"><b>12</b><span>Turnos hoy</span></div>
+    <div class="kpi"><b>9 / 12</b><span>Jueves 20/11, 13hs</span></div>
+    <div class="kpi"><b>6 a 10hs</b><span>Horario WhatsApp*</span></div>
+  </div>
+  <p style="color:#667085;font-size:13px;margin:-6px 0 14px">* Horario configurable por servicio. Pregunta 18 para la jefa: ¿Salud Mental es 6-8 o 6-10?</p>
+
+  <section class="card">
+    <h3>Bandeja de solicitudes — 3 pendientes</h3>
+    <div class="row"><div><strong>1. Gianni Z. — Sacar turno</strong><br><span style="color:#667085">Orden SM-8472 vigente • Quiere Jueves 20/11, 13hs • Llegó hoy 06:12 por WhatsApp</span></div><span id="badge-gianni" class="badge yellow">PENDIENTE</span></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"><button class="btn-success" style="width:auto;flex:1" onclick="SM.aprobarGianni(this)">Aprobar</button><button class="btn-secondary" onclick="alert('Prototipo: acá se pediría más info o se rechazaría con motivo.')">Pedir más info</button></div>
+
+    <div class="row"><div><strong>2. Ana R. — Primera vez</strong><br><span style="color:#667085">Sin orden • DNI + derivación adjunta • Llegó hoy 06:45</span></div><span class="badge blue">PRIMERA VEZ</span></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"><button class="btn-secondary" onclick="alert('Prototipo: acá se validaría DNI + derivación y se crearía la orden.')">Validar y crear orden</button><button class="btn-secondary" onclick="alert('Prototipo: acá se rechazaría con motivo.')">Rechazar</button></div>
+
+    <div class="row"><div><strong>3. Carlos M. — Reprogramar</strong><br><span style="color:#667085">Tenía Jueves 20/11, quiere Martes 25/11 • Llegó ayer 09:20</span></div><span class="badge yellow">REPROGRAMAR</span></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn-secondary" onclick="alert('Prototipo: acá se movería el turno y se liberaría el cupo del Jueves.')">Mover a Martes 25/11</button><button class="btn-secondary" onclick="alert('Prototipo: acá se vería el detalle.')">Ver detalle</button></div>
+  </section>
+
+  <section class="card">
+    <h3>Agenda por bloques</h3>
+    <div class="row"><div><strong>Jueves 20/11 — 13 a 16hs — Dra. X</strong><br><span style="color:#667085"><span id="cupos-admin-jueves">9 de 12 cupos • 3 libres</span></span></div><span class="badge yellow">CAS LLENO</span></div>
+    <div class="row"><div><strong>Martes 25/11 — 13 a 16hs — Dra. X</strong><br><span style="color:#667085">10 de 12 cupos • 2 libres</span></div><span class="badge yellow">CAS LLENO</span></div>
+    <div class="row"><div><strong>Jueves 27/11 — 8 a 11hs — Dr. Y</strong><br><span style="color:#667085">4 de 12 cupos • 8 libres</span></div><span class="badge green">DISPONIBLE</span></div>
+    <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+      <button class="btn-primary" style="width:auto;flex:1" onclick="alert('Prototipo: acá se crearía un nuevo bloque (día, horario, profesional, cupo máximo).')">+ Crear nuevo bloque</button>
+      <button class="btn-danger" onclick="if(confirm('¿Cancelar todo el bloque del Jueves 20/11? En el sistema real avisaría a los 12 pacientes y los pondría para reubicar.')) alert('Prototipo: bloque cancelado, 12 pacientes para reubicar.')">Cancelar bloque entero</button>
+    </div>
+    <p style="color:#667085;font-size:13px">Cancelar bloque entero es clave: no se cancela de a uno, se avisa a los 12 y se los deja para reubicar.</p>
+  </section>
+
+  <section class="card">
+    <h3>Órdenes recientes</h3>
+    <div class="row"><div><strong>SM-8472 — Gianni Z.</strong><br><span style="color:#667085">10/11 • Dra. X • Vigente hasta 17/11</span></div><span class="badge green">VIGENTE</span></div>
+    <div class="row"><div><strong>SM-8480 — Carlos M.</strong><br><span style="color:#667085">11/11 • Dra. X • Vigente</span></div><span class="badge green">VIGENTE</span></div>
+    <div class="row"><div><strong>SM-8201 — María L.</strong><br><span style="color:#667085">12/09 • Dra. X • Usada 18/09</span></div><span class="badge blue">USADA</span></div>
+  </section>
+
+  <footer><p>Prototipo • <a href="index.html" style="text-decoration:underline">Volver a elegir rol</a> • Próximo paso: subir todo a GitHub Pages y compartir el link.</p></footer>
+</main>
+<script src="app.js"></script>
+<button onclick="SM.reset()" style="display:block;margin:20px auto;background:none;border:0;color:#667085;text-decoration:underline;cursor:pointer">Resetear prototipo a datos iniciales</button>
+</body>
+</html>
