@@ -15,13 +15,21 @@ Si la jefa aprueba el flujo, se construye el sistema real en Symfony + PostgreSQ
 ## Cómo verlo
 
 ### Opción 1 — GitHub Pages (recomendada para mostrar)
+
 1. Subí todos los archivos de esta carpeta a un repo en GitHub (ej: `prototipo-turnos-salud-mental`).
 2. En GitHub: Settings → Pages → Source: `main` / `/ (root)` → Save.
 3. Te da un link tipo `https://tu-usuario.github.io/prototipo-turnos-salud-mental/`
 4. Mandá ese link por WhatsApp a la jefa. Abre en cualquier celular, sin instalar nada.
 
 ### Opción 2 — Local
+
 Abrí `index.html` con doble click o con un servidor simple:
+
+```bash
+npx --yes serve . -l 3000
+# abrir http://localhost:8000
+```
+
 ```bash
 python3 -m http.server 8000
 # abrir http://localhost:8000
@@ -29,15 +37,15 @@ python3 -m http.server 8000
 
 ## Archivos
 
-| Archivo | Qué es |
-|---|---|
-| `index.html` | Pantalla de inicio — elige rol: Paciente / Administrativa / Profesional |
-| `style.css` | Estilos vanilla, mobile-first, botones grandes |
-| `paciente.html` | Gianni: ve orden SM-8472 vigente, saca turno Jueves 20/11 13hs, ve protocolo 2026-11873 + QR |
-| `profesional.html` | Dra. X: lista de hoy 12 citados a las 13hs, atiende a Gianni, genera orden SM-8490 + QR |
-| `administrativo.html` | María: bandeja 3 solicitudes, agenda por bloques, órdenes recientes, crear / cancelar bloque entero |
-| `app.js` | Persistencia simulada con localStorage — hace que lo que hacés en un rol se vea en los otros, en el mismo celular |
-| `README.md` | Este archivo |
+| Archivo               | Qué es                                                                                                            |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `index.html`          | Pantalla de inicio — elige rol: Paciente / Administrativa / Profesional                                           |
+| `style.css`           | Estilos vanilla, mobile-first, botones grandes                                                                    |
+| `paciente.html`       | Gianni: ve orden SM-8472 vigente, saca turno Jueves 20/11 13hs, ve protocolo 2026-11873 + QR                      |
+| `profesional.html`    | Dra. X: lista de hoy 12 citados a las 13hs, atiende a Gianni, genera orden SM-8490 + QR                           |
+| `administrativo.html` | María: bandeja 3 solicitudes, agenda por bloques, órdenes recientes, crear / cancelar bloque entero               |
+| `app.js`              | Persistencia simulada con localStorage — hace que lo que hacés en un rol se vea en los otros, en el mismo celular |
+| `README.md`           | Este archivo                                                                                                      |
 
 ## El caso de ejemplo (el mismo en los 3 roles)
 
@@ -80,4 +88,5 @@ Si la jefa aprueba el flujo, el sistema real se construye con:
 Symfony monolith + PostgreSQL + Twig + Tailwind + HTMX + Turbo + Mercure (2 topics), integrado a TGD, con servicio como entidad configurable.
 
 ---
+
 Prototipo v1 • Vanilla HTML/CSS/JS • Sin base de datos • Para documentación del paso 1

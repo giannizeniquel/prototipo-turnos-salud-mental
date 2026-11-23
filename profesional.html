@@ -1,82 +1,135 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Profesional - Turnos Salud Mental | Prototipo</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profesional - Turnos Salud Mental | Prototipo</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<header class="topbar">
-  <div class="topbar-inner">
-    <div>
-      <p class="eyebrow">Hospital Perrando • Salud Mental</p>
-      <h1>Hola, Dra. X</h1>
-      <p class="subtitle">Psicóloga • Profesional tratante</p>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <p class="eyebrow">Hospital Perrando • Salud Mental</p>
+        <h1>Hola, Dra. X</h1>
+        <p class="subtitle">Psicóloga • Profesional tratante</p>
+      </div>
+      <span class="badge-proto">PROTOTIPO</span>
     </div>
-    <span class="badge-proto">PROTOTIPO</span>
-  </div>
-</header>
+  </header>
 
-<main class="container">
-  <a class="back" href="index.html">← Cambiar de rol</a>
-  <div class="alert-proto"><strong>Datos de ejemplo.</strong><span>Lista de hoy inventada. No guarda nada real.</span></div>
-
-  <section class="hero">
-    <h2>Mi lista de hoy — Jueves 20/11, 13 a 16hs</h2>
-    <p>Es la lista en papel, pero en pantalla. Todos citados a las 13hs. Vos los llamás por orden de prioridad. Cuando atendés, generás la orden nueva.</p>
-  </section>
-
-  <div class="kpis">
-    <div class="kpi"><b>12</b><span>Citados hoy</span></div>
-    <div class="kpi"><b>4</b><span>Ya atendidos</span></div>
-    <div class="kpi"><b>7</b><span>En espera</span></div>
-    <div class="kpi"><b>1</b><span>No vino</span></div>
-  </div>
-
-  <section class="card">
-    <h3>Pacientes de hoy</h3>
-    <div class="row"><div><strong>1. María L. — 34 años</strong><br><span style="color:#667085">Primera vez • Orden SM-8401 • Llegó 12:58</span></div><span class="badge green">ATENDIDA</span></div>
-    <div class="row"><div><strong>2. Juan P. — 41 años</strong><br><span style="color:#667085">Control • Orden SM-8410 • Llegó 13:05</span></div><span class="badge green">ATENDIDA</span></div>
-    <div class="row"><div><strong>3. Gianni Z. — 33 años</strong><br><span style="color:#667085">Control • Orden SM-8472 • Llegó 13:10 • En consultorio</span></div><span class="badge yellow">ATENDIENDO</span></div>
-    <div class="row"><div><strong>4. Ana R. — 28 años</strong><br><span style="color:#667085">Primera vez • Orden SM-8475 • En sala</span></div><span class="badge blue">EN ESPERA</span></div>
-    <div class="row"><div><strong>5. Carlos M. — 50 años</strong><br><span style="color:#667085">Control • Orden SM-8480 • En sala</span></div><span class="badge blue">EN ESPERA</span></div>
-    <div class="row"><div><strong>6. Lucía F. — 22 años</strong><br><span style="color:#667085">Primera vez • Orden SM-8482 • No llegó todavía</span></div><span class="badge red">NO VINO</span></div>
-  </section>
-
-  <section class="card">
-    <h3>Atendiendo ahora: Gianni Z.</h3>
-    <p><strong>Motivo:</strong> Control • <strong>Orden que trae:</strong> SM-8472 • <strong>Historia:</strong> 3 consultas anteriores</p>
-    <label>¿Qué pasó en la consulta?</label>
-    <select><option>Control realizado — necesita nueva orden</option><option>Alta — no necesita nueva orden</option><option>Derivación a otro profesional</option></select>
-    <label>Nota para la orden nueva (opcional)</label>
-    <input type="text" placeholder="Ej: Control en 30 días, terapia semanal">
-    <button class="btn-success" style="margin-top:14px" onclick="SM.generarOrden()">Generar nueva orden + QR</button>
-    <p style="color:#667085;font-size:13px">La orden en papel con firma y sello sigue existiendo. Esto es el espejo digital para que el paciente no la pierda.</p>
-  </section>
-
-  <section class="card hidden" id="orden-nueva">
-    <div class="success">
-      <h3 style="margin:0">✅ Orden generada</h3>
-      <p><strong>Orden SM-8490 — Vigente hasta 20/12</strong><br>Paciente: Gianni Z. • Profesional: Dra. X • Servicio: Salud Mental</p>
-      <div class="qr-box"><div class="qr">▦</div><p style="margin:4px 0 0"><strong>QR de la orden</strong><br><span style="color:#667085">SM-8490 • Gianni • Dra. X</span></p></div>
-      <p style="margin:12px 0 0">El paciente ya la ve en su celular. No necesita foto ni papel para sacar el próximo turno, pero igual se lleva el papel firmado.</p>
+  <main class="container">
+    <a class="back" href="index.html">← Cambiar de rol</a>
+    <div class="alert-proto"><strong>Datos de ejemplo.</strong><span>Lista de hoy inventada. No guarda nada real.</span>
     </div>
-    <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
-      <button class="btn-secondary" onclick="alert('Prototipo: acá se marcaría Gianni como Atendido y se pasaría al siguiente paciente.')">Terminar y llamar al siguiente →</button>
-      <button class="btn-secondary" onclick="alert('Prototipo: acá se dejaría la orden abierta para completarla después.')">Dejar orden abierta</button>
+
+    <section class="hero">
+      <h2>Mi lista de hoy — Jueves 20/11, 13 a 16hs</h2>
+      <p>Es la lista en papel, pero en pantalla. Todos citados a las 13hs. Vos los llamás por orden de prioridad. Cuando
+        atendés, generás la orden nueva.</p>
+    </section>
+
+    <div class="kpis">
+      <div class="kpi"><b>12</b><span>Citados hoy</span></div>
+      <div class="kpi"><b>4</b><span>Ya atendidos</span></div>
+      <div class="kpi"><b>7</b><span>En espera</span></div>
+      <div class="kpi"><b>1</b><span>No vino</span></div>
     </div>
-  </section>
 
-  <section class="card">
-    <h3>Mis próximos bloques</h3>
-    <div class="row"><div><strong>Martes 25/11 — 13 a 16hs</strong><br><span style="color:#667085">10 de 12 cupos ocupados</span></div><span class="badge yellow">CAS LLENO</span></div>
-    <div class="row"><div><strong>Jueves 27/11 — 13 a 16hs</strong><br><span style="color:#667085">3 de 12 cupos ocupados</span></div><span class="badge green">DISPONIBLE</span></div>
-  </section>
+    <section class="card">
+      <h3>Pacientes de hoy</h3>
+      <div class="row">
+        <div><strong>1. María L. — 34 años</strong><br><span style="color:#667085">Primera vez • Orden SM-8401 • Llegó
+            12:58</span></div><span class="badge green">ATENDIDA</span>
+      </div>
+      <div class="row">
+        <div><strong>2. Juan P. — 41 años</strong><br><span style="color:#667085">Control • Orden SM-8410 • Llegó
+            13:05</span></div><span class="badge green">ATENDIDA</span>
+      </div>
+      <div class="row">
+        <div><strong>3. Gianni Z. — 33 años</strong><br><span style="color:#667085">Control • Orden SM-8472 • Llegó
+            13:10 • En consultorio</span></div><span class="badge yellow">ATENDIENDO</span>
+      </div>
+      <div class="row">
+        <div><strong>4. Ana R. — 28 años</strong><br><span style="color:#667085">Primera vez • Orden SM-8475 • En
+            sala</span></div><span class="badge blue">EN ESPERA</span>
+      </div>
+      <div class="row">
+        <div><strong>5. Carlos M. — 50 años</strong><br><span style="color:#667085">Control • Orden SM-8480 • En
+            sala</span></div><span class="badge blue">EN ESPERA</span>
+      </div>
+      <div class="row">
+        <div><strong>6. Lucía F. — 22 años</strong><br><span style="color:#667085">Primera vez • Orden SM-8482 • No
+            llegó todavía</span></div><span class="badge red">NO VINO</span>
+      </div>
+    </section>
 
-  <footer><p>Prototipo • <a href="index.html" style="text-decoration:underline">Volver a elegir rol</a></p></footer>
-</main>
-<script src="app.js"></script>
-<button onclick="SM.reset()" style="display:block;margin:20px auto;background:none;border:0;color:#667085;text-decoration:underline;cursor:pointer">Resetear prototipo a datos iniciales</button>
+    <section class="card">
+      <h3>Atendiendo ahora: Gianni Z.</h3>
+      <p><strong>Motivo:</strong> Control • <strong>Orden que trae:</strong> SM-8472 • <strong>Historia:</strong> 3
+        consultas anteriores</p>
+      <label>¿Qué pasó en la consulta?</label>
+      <select>
+        <option>Control realizado — necesita nueva orden</option>
+        <option>Alta — no necesita nueva orden</option>
+        <option>Derivación a otro profesional</option>
+      </select>
+      <label>Nota para la orden nueva (opcional)</label>
+      <input type="text" placeholder="Ej: Control en 30 días, terapia semanal">
+      <button class="btn-success" style="margin-top:14px" onclick="SM.generarOrden()">Generar nueva orden + QR</button>
+      <p style="color:#667085;font-size:13px">
+        La orden en papel con firma y sello sigue existiendo. Esto es el espejo digital para que el paciente no la
+        pierda.
+      </p>
+    </section>
+
+    <section class="card hidden" id="orden-nueva">
+      <div class="success">
+        <h3 style="margin:0">✅ Orden generada</h3>
+        <p>
+          <strong>Orden SM-8490 — Vigente hasta 20/12</strong><br>Paciente: Gianni Z. • Profesional: Dra. X • Servicio:
+          Salud Mental
+        </p>
+        <div class="qr-box">
+          <div class="qr">▦</div>
+          <p style="margin:4px 0 0"><strong>QR de la orden</strong><br><span style="color:#667085">SM-8490 • Gianni •
+              Dra. X</span></p>
+        </div>
+        <p style="margin:12px 0 0">El paciente ya la ve en su celular. No necesita foto ni papel para sacar el próximo
+          turno, pero igual se lleva el papel firmado.</p>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+        <button class="btn-secondary"
+          onclick="alert('Prototipo: acá se marcaría Gianni como Atendido y se pasaría al siguiente paciente.')">Terminar
+          y llamar al siguiente →</button>
+        <button class="btn-secondary"
+          onclick="alert('Prototipo: acá se dejaría la orden abierta para completarla después.')">Dejar orden
+          abierta</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Mis próximos bloques</h3>
+      <div class="row">
+        <div><strong>Martes 25/11 — 13 a 16hs</strong><br><span style="color:#667085">10 de 12 cupos ocupados</span>
+        </div><span class="badge yellow">CAS LLENO</span>
+      </div>
+      <div class="row">
+        <div><strong>Jueves 27/11 — 13 a 16hs</strong><br><span style="color:#667085">3 de 12 cupos ocupados</span>
+        </div><span class="badge green">DISPONIBLE</span>
+      </div>
+    </section>
+
+    <footer>
+      <p>Prototipo • <a href="index.html" style="text-decoration:underline">Volver a elegir rol</a></p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+  <button onclick="SM.reset()"
+    style="display:block;margin:20px auto;background:none;border:0;color:#667085;text-decoration:underline;cursor:pointer">Resetear
+    prototipo a datos iniciales</button>
 </body>
+
 </html>
