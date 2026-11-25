@@ -22,8 +22,6 @@
 
   <main class="container">
     <a class="back" href="index.html">← Cambiar de rol</a>
-    <div class="alert-proto"><strong>Datos de ejemplo.</strong><span>Lista de hoy inventada. No guarda nada real.</span>
-    </div>
 
     <section class="hero">
       <h2>Mi lista de hoy — Jueves 20/11, 13 a 16hs</h2>
@@ -48,9 +46,13 @@
         <div><strong>2. Juan P. — 41 años</strong><br><span style="color:#667085">Control • Orden SM-8410 • Llegó
             13:05</span></div><span class="badge green">ATENDIDA</span>
       </div>
-      <div class="row">
-        <div><strong>3. Gianni Z. — En consultorio • Orden SM-8472 (Ingreso previo SMG-1042)</strong><br><span style="color:#667085">Control • Orden SM-8472 • Llegó
-            13:10 • En consultorio</span></div><span class="badge yellow">ATENDIENDO</span>
+      <div class="row" style="background:#f0f5ff;padding:12px 10px;border-radius:8px;border-left:4px solid var(--blue);margin-bottom:8px;">
+        <div>
+          <span class="badge blue" style="font-size:10px;margin-bottom:4px;display:inline-block">CASO TESTIGO</span><br>
+          <strong>3. Gianni Z. — En consultorio • Orden SM-8472 (Ingreso previo SMG-1042)</strong><br>
+          <span style="color:#667085">Control • Orden SM-8472 • Llegó 13:10 • En consultorio</span>
+        </div>
+        <span class="badge yellow" id="badge-atendiendo-gianni">ATENDIENDO</span>
       </div>
       <div class="row">
         <div><strong>4. Ana R. — 28 años</strong><br><span style="color:#667085">Primera vez • Orden SM-8475 • En
@@ -68,8 +70,7 @@
 
     <section class="card">
       <h3>Atendiendo ahora: Gianni Z.</h3>
-      <p><strong>Motivo:</strong> Control • <strong>Orden que trae:</strong> SM-8472 • <strong>Historia:</strong> 3
-        consultas anteriores</p>
+      <p><strong>Motivo:</strong> Primera consulta ambulatoria • <strong>Orden que trae:</strong> SM-8472 • <strong>Origen:</strong> Derivación Guardia SMG-1042</p>
       <label>¿Qué pasó en la consulta?</label>
       <select>
         <option>Control realizado — habilitar orden para Planilla de Diciembre</option>
@@ -114,7 +115,7 @@
       <h3>Mis próximos bloques</h3>
       <div class="row">
         <div><strong>Martes 25/11 — 13 a 16hs</strong><br><span style="color:#667085">10 de 12 cupos ocupados</span>
-        </div><span class="badge yellow">CAS LLENO</span>
+        </div><span class="badge yellow">CASI LLENO</span>
       </div>
       <div class="row">
         <div><strong>Jueves 27/11 — 13 a 16hs</strong><br><span style="color:#667085">3 de 12 cupos ocupados</span>

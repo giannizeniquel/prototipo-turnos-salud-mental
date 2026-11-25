@@ -23,11 +23,10 @@
   <main class="container">
     <a class="back" href="index.html">← Cambiar de rol</a>
 
-    <div class="alert-proto"><strong>Datos de ejemplo.</strong><span>Este prototipo no guarda nada real. Si apretás un
-        botón, solo simula el paso siguiente.</span></div>
-
-    <section class="card" id="recordatorio-guardia">
-      <p><strong>Recordatorio: Tenés Control en Guardia (SMG-1042-C) a las 48hs con el equipo interdisciplinario.</strong></p>
+    <section class="card" id="recordatorio-guardia" style="background:#eef4ff;border-color:#b2ccff;">
+      <p style="margin:0;color:#1d4ed8;"><strong>🔔 Recordatorio:</strong> El día <strong>jueves 13/11</strong> tenés
+        turno de <strong>control</strong> en la <strong>Guardia de Salud Mental</strong> (código:
+        <strong>SMG-1042-C</strong>).</p>
     </section>
 
     <section class="hero">
@@ -38,9 +37,9 @@
 
     <div class="kpis">
       <div class="kpi"><b>1</b><span>Orden vigente</span></div>
-      <div class="kpi"><b>1</b><span>Turno confirmado</span></div>
+      <div class="kpi" id="kpi-turno-confirmado"><b>0</b><span>Turno confirmado</span></div>
       <div class="kpi"><b>5 días</b><span>Para que venza tu orden</span></div>
-      <div class="kpi"><b>Jueves 20/11</b><span>13hs • Dra. X</span></div>
+      <div class="kpi"><b>Bloque sugerido</b><span>13hs • Dra. X</span></div>
     </div>
 
     <!-- ORDEN VIGENTE -->
@@ -49,9 +48,10 @@
         <h3>Tenés 1 orden para sacar turno</h3>
         <span class="badge green">VIGENTE</span>
       </div>
-      <p><strong>Con tu psicóloga — Dra. X</strong><br>Te la dio el 10/11 en consulta. Vence el 17/11. Con esta orden
-        podés sacar turno.</p>
-      <p style="color:#667085;font-size:13px">Código para la administrativa: SM-8472 • Derivación: Psicología • Con derivación conjunta a Psiquiatría SM-8473</p>
+      <p><strong>Con tu psicóloga — Dra. X</strong><br>Derivada de tu atención en Guardia. Vigente para la Planilla de
+        Noviembre. Con esta orden podés sacar turno.</p>
+      <p style="color:#667085;font-size:13px">Código para la administrativa: SM-8472 • Derivación: Psicología • Con
+        derivación conjunta a Psiquiatría SM-8473</p>
       <div style="display:grid;gap:10px">
         <button id="btn-sacar" class="btn-primary"
           onclick="document.getElementById('sacar-turno').classList.remove('hidden'); this.textContent='Elegí un bloque abajo ↓';">Sacar
@@ -78,22 +78,32 @@
       <label>¿Querés agregar una nota? (opcional)</label>
       <input type="text" placeholder="Ej: Prefiero a la mañana porque trabajo a la tarde">
 
-      <button class="btn-success" style="margin-top:14px" onclick="SM.confirmarTurno()">Confirmar turno Jueves 20/11,
-        13hs</button>
-      <p style="color:#667085;font-size:13px">Al confirmar, no se guarda nada real. Es simulación del prototipo.</p>
+      <button class="btn-success" style="margin-top:14px" onclick="SM.enviarSolicitud()">Enviar solicitud de turno — Jueves 20/11, 13hs</button>
     </section>
 
-    <!-- CONFIRMADO -->
+    <!-- SOLICITUD EN REVISIÓN (SIN QR) -->
+    <section class="card hidden" id="solicitud-provisoria" style="background:#fffbe6;border-color:#ffe58f;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+        <div>
+          <span class="badge yellow">SOLICITUD — EN REVISIÓN</span>
+          <h3 style="margin:6px 0 2px;color:#874d00;">🟡 Solicitud SOL-2026-11873</h3>
+          <p style="margin:0;color:#595959;">Jueves 20/11 — Bloque 13 a 16hs — Dra. X (Salud Mental)</p>
+        </div>
+      </div>
+      <p style="margin:10px 0 0;font-size:13px;color:#874d00;">
+        Tu lugar en el bloque está pre-reservado mientras Mesa de Entrada valida tu derivación (SM-8472). <strong>El código QR se habilitará en cuanto Mesa de Entrada apruebe tu solicitud.</strong>
+      </p>
+    </section>
+
+    <!-- TURNO CONFIRMADO FIRME (CON QR) -->
     <section class="card hidden" id="confirmado">
       <div class="success">
-        <h3 style="margin:0">✅ Turno confirmado</h3>
-        <p><strong>Jueves 20/11 — 13hs — Dra. X — Salud Mental</strong><br>Llegá a las 13hs con DNI y orden SM-8472. Te
-          van a llamar por orden de prioridad.</p>
-        <p><strong>Protocolo: 2026-11873</strong> • Guardalo o mostrá esta pantalla en mesa de entrada.</p>
+        <h3 style="margin:0">✅ Turno — Confirmado • TUR-2026-11873</h3>
+        <p><strong>Jueves 20/11 — Citado a las 13hs — Dra. X — Consultorio Salud Mental</strong><br>Llegá a las 13hs con DNI y tu orden física SM-8472. Te van a llamar por orden de prioridad clínica.</p>
+        <p><strong>Turno: TUR-2026-11873</strong> • Orden: SM-8472. Guardalo o mostrá esta pantalla en mesa de entrada.</p>
         <div class="qr-box">
           <div class="qr">▦</div>
-          <p style="margin:4px 0 0"><strong>QR de tu turno</strong><br><span style="color:#667085">2026-11873 •
-              SM-8472</span></p>
+          <p style="margin:4px 0 0"><strong>QR de acceso habilitado</strong><br><span style="color:#667085">Turno: TUR-2026-11873 • Orden: SM-8472</span></p>
         </div>
       </div>
       <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
@@ -106,7 +116,8 @@
 
     <section class="card hidden" id="orden-nueva-paciente">
       <h3>🆕 Nueva orden de la Dra. X</h3>
-      <p><strong>Nueva orden SM-8490 para la Planilla de Diciembre</strong><br>La Dra. X te generó esta orden en tu última consulta.
+      <p><strong>Nueva orden SM-8490 para la Planilla de Diciembre</strong><br>La Dra. X te generó esta orden en tu
+        última consulta.
         Ya podés usarla para sacar otro turno.</p><span class="badge green">VIGENTE</span>
     </section>
     <!-- HISTORIAL -->
@@ -119,10 +130,6 @@
       <div class="row">
         <div><strong>Orden SM-7990</strong><br><span style="color:#667085">02/08 • Dr. Y • Venció sin usar</span></div>
         <span class="badge red">VENCIDA</span>
-      </div>
-      <div class="row">
-        <div><strong>Orden SM-8472</strong><br><span style="color:#667085">10/11 • Dra. X • Vigente hasta 17/11</span>
-        </div><span class="badge green">VIGENTE</span>
       </div>
     </section>
 

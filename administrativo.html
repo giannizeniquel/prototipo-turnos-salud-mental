@@ -22,8 +22,6 @@
 
   <main class="container">
     <a class="back" href="index.html">← Cambiar de rol</a>
-    <div class="alert-proto"><strong>Datos de ejemplo.</strong><span>Bandeja inventada. En el sistema real acá entrarían
-        las solicitudes de WhatsApp.</span></div>
 
     <section class="hero">
       <h2>Gestión de solicitudes — Planilla Mensual de Noviembre</h2>
@@ -32,56 +30,115 @@
     </section>
 
     <div class="kpis">
-      <div class="kpi"><b>3</b><span>Solicitudes pendientes</span></div>
+      <div class="kpi"><b>1</b><span>Solicitud pendiente (Nov)</span></div>
       <div class="kpi"><b>12</b><span>Turnos hoy</span></div>
-      <div class="kpi"><b>9 / 12</b><span>Jueves 20/11, 13hs</span></div>
-      <div class="kpi"><b>6 a 10hs</b><span>Horario WhatsApp*</span></div>
+      <div class="kpi"><b>8 / 12</b><span>Jueves 20/11, 13hs</span></div>
+      <div class="kpi"><b>6 a 10hs</b><span>Horario administrativa</span></div>
     </div>
-    <d <p style="color:#667085;font-size:13px;margin:-6px 0 14px">* Horario configurable por servicio. Pregunta 18 para
-      la
-      jefa: ¿Salud Mental es 6-8 o 6-10?</p>
+    <p style="color:#667085;font-size:13px;margin:-6px 0 14px">* Horario de atención administrativa por mesa de entrada.</p>
+
+      <!-- BANNER DE ESTADO DE PLANILLAS -->
+      <div class="card" style="background:#f8f9fa;border:1px solid #d0d5dd;margin-bottom:14px;padding:12px 16px;">
+        <p style="margin:0 0 6px;font-weight:700;font-size:12px;text-transform:uppercase;color:#475467;">📅 Estado de Planillas del Servicio:</p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13px;">
+          <span>🟢 <strong>Planilla Noviembre 2026:</strong> Publicada y Abierta</span>
+          <span>🟡 <strong>Planilla Diciembre 2026:</strong> Aún no cargada (3 solicitudes en espera)</span>
+        </div>
+      </div>
 
       <section class="card">
-        <h3>Bandeja de solicitudes — 3 pendientes</h3>
-        <div class="row">
-          <div><strong>1. Gianni Z. — Orden SM-8472 (Derivación Guardia SMG-1042)</strong><br><span style="color:#667085">Orden SM-8472 vigente • Quiere
-              Jueves 20/11, 13hs • Llegó hoy 06:12 por WhatsApp</span></div><span id="badge-gianni"
-            class="badge yellow">PENDIENTE</span>
+        <h3>1. Solicitudes para Planilla Noviembre — Pendientes de Aprobar</h3>
+        <div class="row" style="border:0;padding-top:0">
+          <span class="badge yellow" id="badge-tab1-pendientes">1 PENDIENTE</span>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"><button class="btn-success"
-            style="width:auto;flex:1" onclick="SM.aprobarGianni(this)">Aprobar</button><button class="btn-secondary"
-            onclick="alert('Prototipo: acá se pediría más info o se rechazaría con motivo.')">Pedir más info</button>
+        <div id="fila-gianni-pendiente" class="row" style="background:#f0f5ff;padding:12px 10px;border-radius:8px;border-left:4px solid var(--blue);margin-bottom:8px;">
+          <div>
+            <span class="badge blue" style="font-size:10px;margin-bottom:4px;display:inline-block">CASO TESTIGO</span><br>
+            <strong>1. Gianni Z. — Orden SM-8472 (Derivación Guardia SMG-1042)</strong><br>
+            <span style="color:#667085">Orden SM-8472 vigente • Solicitud web recibida vía código digital • Quiere Jueves 20/11, 13hs</span>
+          </div>
+          <span id="badge-gianni" class="badge yellow">PENDIENTE</span>
+          <div style="width:100%;background:#fffbeb;border:1px solid #fedf89;border-radius:8px;padding:10px;margin-bottom:10px;font-size:13px;">
+            <strong>Checklist de validación para aprobar:</strong>
+            <ul style="margin:6px 0 0;padding-left:18px;">
+              <li>[✓] Orden SM-8472 válida — derivación Guardia SMG-1042</li>
+              <li>[✓] Bloque Jueves 20/11 — 13 a 16hs publicado en planilla</li>
+              <li>[✓] Paciente sin orden vigente adicional</li>
+            </ul>
+          </div>
+          <div style="width:100%;display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"><button class="btn-success"
+              style="width:auto;flex:1" onclick="SM.aprobarGianni(this)">Aprobar</button><button class="btn-danger"
+              style="width:auto;flex:1" onclick="SM.rechazarGianni()">Rechazar y liberar cupo</button>
+          </div>
         </div>
 
-        <div class="row">
-          <div><strong>2. Ana R. — Primera vez</strong><br><span style="color:#667085">Sin orden • DNI + derivación
-              adjunta • Llegó hoy 06:45</span></div><span class="badge blue">PRIMERA VEZ</span>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"><button class="btn-secondary"
-            onclick="alert('Prototipo: acá se validaría DNI + derivación y se crearía la orden.')">Validar y crear
-            orden</button><button class="btn-secondary"
-            onclick="alert('Prototipo: acá se rechazaría con motivo.')">Rechazar</button></div>
-
-        <div class="row">
-          <div><strong>3. Carlos M. — Reprogramar</strong><br><span style="color:#667085">Tenía Jueves 20/11, quiere
-              Martes 25/11 • Llegó ayer 09:20</span></div><span class="badge yellow">REPROGRAMAR</span>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn-secondary"
-            onclick="alert('Prototipo: acá se movería el turno y se liberaría el cupo del Jueves.')">Mover a Martes
-            25/11</button><button class="btn-secondary" onclick="alert('Prototipo: acá se vería el detalle.')">Ver
-            detalle</button></div>
       </section>
+
+      <!-- PESTAÑA 2: EN ESPERA DE PLANILLA (DICIEMBRE) -->
+    <section class="card" style="background:#fffdf0;border-color:#faad14;">
+      <div class="row" style="border:0;padding-top:0">
+        <div>
+          <h3 style="margin:0;color:#d46b08;">2. Solicitudes para Diciembre — En espera de Planilla</h3>
+          <p style="margin:4px 0 0;font-size:12px;color:#874d00;">Pacientes que ya enviaron su solicitud. Se asignarán bloque en cuanto Jefatura cargue la planilla de Diciembre.</p>
+        </div>
+        <span class="badge blue">3 EN ESPERA DE PLANILLA</span>
+      </div>
+
+      <div class="row">
+        <div><strong>1. SOL-2026-11880 • Ana R. — Psicología</strong><br><span style="color:#667085">Orden SM-8475 • Solicitud para Diciembre (Turno Mañana)</span></div>
+        <span class="badge blue">EN ESPERA DE PLANILLA</span>
+      </div>
+      <div class="row">
+        <div><strong>2. SOL-2026-11884 • Carlos M. — Psiquiatría</strong><br><span style="color:#667085">Orden SM-8480 • Solicitud para Diciembre (Control mensual)</span></div>
+        <span class="badge blue">EN ESPERA DE PLANILLA</span>
+      </div>
+      <div class="row">
+        <div><strong>3. SOL-2026-11889 • Lucía F. — Psicología</strong><br><span style="color:#667085">Orden SM-8482 • Solicitud para Diciembre (Terapia semanal)</span></div>
+        <span class="badge blue">EN ESPERA DE PLANILLA</span>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: TURNOS CONFIRMADOS (PLANILLA NOVIEMBRE) -->
+    <section class="card">
+      <div class="row" style="border:0;padding-top:0">
+        <div>
+          <h3 style="margin:0;">3. Turnos Confirmados — Planilla Noviembre</h3>
+          <p style="margin:4px 0 0;font-size:12px;color:#667085;">Pacientes con turno firme y QR habilitado para consultorio.</p>
+        </div>
+        <span class="badge green" id="badge-total-confirmados">9 CONFIRMADOS</span>
+      </div>
+
+      <div id="fila-gianni-confirmado" class="row hidden" style="background:#f0fdf4;padding:12px 10px;border-radius:8px;border-left:4px solid var(--green);margin-bottom:8px;">
+        <div>
+          <span class="badge green" style="font-size:10px;margin-bottom:4px;display:inline-block">CONFIRMADO</span><br>
+          <strong>TUR-2026-11873 • Gianni Z.</strong><br>
+          <span style="color:#667085">Jueves 20/11, 13 a 16hs • Dra. X • Orden SM-8472</span>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button class="btn-secondary" style="width:auto;padding:6px 10px;font-size:12px;" onclick="alert('Detalle: TUR-2026-11873 • Gianni Z. • Jueves 20/11, 13hs • Dra. X • Orden SM-8472')">Ver detalle</button>
+          <button class="btn-danger" style="width:auto;padding:6px 10px;font-size:12px;" onclick="SM.cancelarTurno()">Cancelar</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <div><strong>TUR-2026-11850 • María L.</strong><br><span style="color:#667085">Jueves 20/11, 13hs • Dra. X • Orden SM-8401</span></div>
+        <span class="badge green">CONFIRMADO</span>
+      </div>
+      <div class="row">
+        <div><strong>TUR-2026-11862 • Juan P.</strong><br><span style="color:#667085">Jueves 20/11, 13hs • Dra. X • Orden SM-8410</span></div>
+        <span class="badge green">CONFIRMADO</span>
+      </div>
+    </section>
 
       <section class="card">
         <h3>Agenda por bloques</h3>
         <div class="row">
           <div><strong>Jueves 20/11 — 13 a 16hs — Dra. X</strong><br><span style="color:#667085"><span
-                id="cupos-admin-jueves">9 de 12 cupos • 3 libres</span></span></div><span class="badge yellow">CAS
-            LLENO</span>
+                id="cupos-admin-jueves">9 de 12 cupos • 3 libres</span></span></div><span class="badge yellow">CASI LLENO</span>
         </div>
         <div class="row">
           <div><strong>Martes 25/11 — 13 a 16hs — Dra. X</strong><br><span style="color:#667085">10 de 12 cupos • 2
-              libres</span></div><span class="badge yellow">CAS LLENO</span>
+              libres</span></div><span class="badge yellow">CASI LLENO</span>
         </div>
         <div class="row">
           <div><strong>Jueves 27/11 — 8 a 11hs — Dr. Y</strong><br><span style="color:#667085">4 de 12 cupos • 8
@@ -104,8 +161,7 @@
       <section class="card">
         <h3>Órdenes recientes</h3>
         <div class="row">
-          <div><strong>SM-8472 — Gianni Z.</strong><br><span style="color:#667085">10/11 • Dra. X • Vigente hasta
-              17/11</span></div><span class="badge green">VIGENTE</span>
+          <div><strong>SM-8472 — Gianni Z.</strong><br><span style="color:#667085">11/11 • Derivación Guardia • Vigente</span></div><span class="badge green">VIGENTE</span>
         </div>
         <div class="row">
           <div><strong>SM-8480 — Carlos M.</strong><br><span style="color:#667085">11/11 • Dra. X • Vigente</span></div>
@@ -118,8 +174,7 @@
       </section>
 
       <footer>
-        <p>Prototipo • <a href="index.html" style="text-decoration:underline">Volver a elegir rol</a> • Próximo paso:
-          subir todo a GitHub Pages y compartir el link.</p>
+        <p>Hospital Dr. Julio C. Perrando • Resistencia, Chaco • Prototipo de validación de flujos de atención</p>
       </footer>
   </main>
   <script src="app.js"></script>

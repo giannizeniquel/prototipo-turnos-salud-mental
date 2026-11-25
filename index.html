@@ -27,18 +27,26 @@
       <span>El paciente conserva su orden física firmada. El código digital es un espejo para que elija su bloque sin mandar fotos por WhatsApp ni hacer filas a la madrugada.</span>
     </div>
 
-    <section class="card">
-      <h3>Flujo 0: Ingreso por primera vez por Guardia • Caso Ana R. (28 años)</h3>
-      <p>La persona llega a Guardia, se registran sus datos en papel y es atendida en privado por el equipo interdisciplinario.</p>
-      <p><strong>Código de ingreso de derivación: SMG-1042</strong></p>
-      <button class="btn-primary" style="width:auto;display:inline-block" onclick="document.getElementById('salidas-guardia').classList.toggle('hidden');">Simular atención y salida de Guardia ↓</button>
-      <div id="salidas-guardia" class="hidden">
-        <p><strong>💊 Medicación de rescate en mano:</strong> Receta física firmada y sellada en papel.</p>
-        <p><strong>📅 Control a las 48hs registrado (SMG-1042-C):</strong> Recordatorio automático.</p>
-        <p><strong>🩺 Derivación conjunta:</strong> Psicología (<strong>SM-8472</strong>) y Psiquiatría (<strong>SM-8473</strong>).</p>
+    <section class="card" style="border-left: 5px solid var(--blue); margin-top: 18px;">
+      <div class="row" style="border:0;padding:0 0 8px;">
+        <div>
+          <span class="label">Flujo 0 • Ingreso por Guardia • Caso Testigo</span>
+          <h3 style="margin:4px 0 0;">Gianni Z. (33 años) — Crisis y Control Programado</h3>
+        </div>
+        <span class="badge blue">SMG-1042</span>
       </div>
-      <a class="btn-secondary" href="paciente.html" style="margin-top:10px;width:auto;display:inline-block">Ver experiencia de paciente con orden (Flujo 1 - Caso Gianni) →</a>
-      <p style="color:#667085;font-size:12px;margin-top:4px">* Ana R. ingresaría de forma idéntica con su DNI y código SMG-1042.</p>
+      <p style="margin:6px 0 12px;color:#475467;">
+        Ingresó en crisis a la Guardia el <strong>martes 11/11/2026</strong>. Atendido por el equipo interdisciplinario (psiquiatra + psicólogo).
+      </p>
+      <button class="btn-primary" style="width:auto;display:inline-block" onclick="document.getElementById('salidas-guardia').classList.toggle('hidden');">Simular atención y salida de Guardia ↓</button>
+      <div id="salidas-guardia" class="hidden" style="margin-top:14px;padding-top:10px;border-top:1px solid var(--line);">
+        <p><strong>💊 Medicación de rescate en mano:</strong> Blister provisto en el momento + receta física con indicaciones.</p>
+        <p><strong>📅 Control a las 48hs registrado (SMG-1042-C):</strong> Cita para el <strong>jueves 13/11</strong> con el mismo equipo (dispara recordatorio).</p>
+        <p><strong>🩺 Derivación conjunta ambulatoria:</strong> Órdenes en papel + códigos digitales: Psicología (<strong>SM-8472</strong>) y Psiquiatría (<strong>SM-8473</strong>).</p>
+      </div>
+      <div style="margin-top:14px;">
+        <a class="btn-secondary" href="paciente.html" style="width:auto;display:inline-block">Continuar como Gianni al Flujo de Paciente →</a>
+      </div>
     </section>
 
     <div class="case-card">
@@ -68,8 +76,8 @@
         <h3>Administrativa</h3>
         <p>Ver bandeja de solicitudes y agenda por cupos.</p>
         <ul>
-          <li>Bandeja: 3 solicitudes pendientes</li>
-          <li>Agenda: Jueves 13hs, 9 de 12 cupos</li>
+          <li>Bandeja: 1 solicitud pendiente (Nov)</li>
+          <li>Agenda: Jueves 13hs, 8 de 12 cupos (4 libres)</li>
         </ul>
         <span class="btn">Entrar como Administrativa →</span>
       </a>
@@ -81,7 +89,7 @@
         <p>Ver citados de hoy a las 13hs, atender y renovar orden.</p>
         <ul>
           <li>Lista de hoy: 12 pacientes citados a las 13hs</li>
-          <li>Orden nueva: SM-8472 con QR</li>
+          <li>Orden nueva: SM-8490 con QR</li>
         </ul>
         <span class="btn">Entrar como Dra. X →</span>
       </a>
@@ -91,7 +99,7 @@
       <h3>Guión de 2 Minutos para la Reunión</h3>
       <ol>
         <li>
-          <strong>0:00 - 0:30 — El Nacimiento del Paciente (Guardia):</strong> Mostrar la ficha de Guardia arriba. Clic en <em>“Simular atención y salida de Guardia”</em>: destacar que la orden en papel va al bolsillo del paciente, la medicación de rescate se entrega en mano y se registra el control a las 48hs (<strong>SMG-1042-C</strong>).
+          <strong>0:00 - 0:30 — El Nacimiento del Paciente (Guardia):</strong> Mostrar la ficha de Guardia arriba. Clic en <em>“Simular atención y salida de Guardia”</em>: destacar que la orden en papel va al bolsillo del paciente, la medicación de rescate se entrega en mano y se registra el control para el jueves 13/11 (<strong>SMG-1042-C</strong>).
         </li>
         <li>
           <strong>0:30 - 1:15 — El Turno y la Aprobación (Paciente y Administrativa):</strong>
@@ -101,7 +109,7 @@
               <ol>
                 <li>Clic en <em>“Sacar turno con esta orden”</em>.</li>
                 <li>Elegir <em>“Jueves 20/11 — 13 a 16hs”</em>.</li>
-                <li>Clic en <em>“Confirmar turno Jueves 20/11, 13hs”</em>. Mostrar el protocolo <strong>2026-11873</strong> y el QR (el cupo baja a 3).</li>
+                <li>Clic en <em>“Enviar solicitud de turno — Jueves 20/11, 13hs”</em>. Mostrar la <strong>SOL-2026-11873</strong> (Solicitud — En revisión, sin QR). Entrar a Administrativa: revisar y aprobar. Volver a Paciente: mostrar el <strong>Turno Confirmado TUR-2026-11873</strong> con QR habilitado.</li>
               </ol>
             </li>
             <li>
