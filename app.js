@@ -3,6 +3,17 @@
 // En el sistema real esto lo hace PostgreSQL.
 const KEY = 'turnos-sm-prototipo-v1';
 const DEFAULT = {
+    // Datos de ejemplo (ficticios): identidad y red de apoyo
+    pacienteNombre: 'Gianni Ejemplo',
+    pacienteDNI: '00.000.000',
+    acompananteNombre: 'Rosa Ejemplo (Madre / Conviviente)',
+    acompananteTel: '000-000-0000',
+    // Profesionales (Ficticios verosímiles)
+    profPsicologia: 'Lic. Méndez, Valeria',
+    consPsicologia: 'Consultorio 17',
+    profPsiquiatria: 'Dra. Benítez, Sofía',
+    consPsiquiatria: 'Consultorio 3',
+    // Flujo operativo
     guardiaIngreso: 'SMG-1042',
     guardiaControl: 'SMG-1042-C',
     controlRealizado: false,
@@ -16,6 +27,9 @@ const DEFAULT = {
     ordenNueva: false, // SM-8490 (Diciembre)
     atendidoGianni: false,
     planillaMes: 'Noviembre 2026',
+    // Auto Check-in para el día del turno
+    llegadaGianni: 'sin_aviso', // 'sin_aviso' | 'en_sala' | 'demorado'
+    pacienteNota: '', // nota opcional en curso (borrador protegido)
 };
 
 function load() {
@@ -42,7 +56,12 @@ function render() {
     const secConfirmado = document.getElementById('confirmado');
     const btnSacar = document.getElementById('btn-sacar');
 
-    if (S.turnoConfirmado) {
+    if (S.ordenNueva) {
+        // Atención terminada: emitida la nueva orden SM-8490; el caso queda atendido
+        if (secSacar) secSacar.classList.add('hidden');
+        if (secProvisoria) secProvisoria.classList.add('hidden');
+        if (secConfirmado) secConfirmado.classList.add('hidden');
+    } else if (S.turnoConfirmado) {
         if (secSacar) secSacar.classList.add('hidden');
         if (secProvisoria) secProvisoria.classList.add('hidden');
         if (secConfirmado) secConfirmado.classList.remove('hidden');
@@ -59,7 +78,7 @@ function render() {
         if (secProvisoria) secProvisoria.classList.add('hidden');
         if (secConfirmado) secConfirmado.classList.add('hidden');
         if (btnSacar) btnSacar.classList.remove('hidden');
-        if (btnSacar) btnSacar.textContent = 'Sacar turno con esta orden →';
+        if (btnSacar) btnSacar.textContent = 'Sacar turno de Psicología →';
     }
 
     const cuposEl = document.getElementById('cupos-jueves');
@@ -67,6 +86,17 @@ function render() {
 
     const kpiTurno = document.getElementById('kpi-turno-confirmado');
     if (kpiTurno) kpiTurno.querySelector('b').textContent = S.turnoConfirmado ? '1' : '0';
+
+    const checkinFeedback = document.getElementById('checkin-feedback');
+    if (checkinFeedback) {
+        if (S.llegadaGianni === 'en_sala') {
+            checkinFeedback.innerHTML = '<span style="color:#067647;font-weight:600;">✅ Avisaste que ya estás en sala de espera. La Lic. Méndez ya lo ve en su consultorio.</span>';
+        } else if (S.llegadaGianni === 'demorado') {
+            checkinFeedback.innerHTML = '<span style="color:#b54708;font-weight:600;">⏱ Avisaste demora al consultorio. Se llamará a otro paciente primero para que no pierdas tu lugar.</span>';
+        } else {
+            checkinFeedback.innerHTML = '';
+        }
+    }
 
     const recordatorio = document.getElementById('recordatorio-guardia');
     if (recordatorio) recordatorio.classList.toggle('hidden', S.controlRealizado);
@@ -82,49 +112,91 @@ function render() {
     const filaConfirmado = document.getElementById('fila-gianni-confirmado');
     const badgeTab1 = document.getElementById('badge-tab1-pendientes');
     const badgeTab3 = document.getElementById('badge-total-confirmados');
+    const kpiTab1 = document.getElementById('kpi-tab1-pendientes');
+    const haySolicitudActiva = S.solicitudEnviada && !S.ordenNueva && S.bandejaGianni === 'pendiente' && !S.turnoConfirmado;
+    if (kpiTab1) kpiTab1.querySelector('b').textContent = haySolicitudActiva ? '1' : '0';
     if (S.turnoConfirmado) {
         if (filaPendiente) filaPendiente.classList.add('hidden');
         if (filaConfirmado) filaConfirmado.classList.remove('hidden');
         if (badgeTab1) { badgeTab1.textContent = '0 PENDIENTES'; badgeTab1.className = 'badge green'; }
         if (badgeTab3) badgeTab3.textContent = '10 CONFIRMADOS';
-    } else {
+        const btnAprobar = document.querySelector('button[onclick="SM.aprobarGianni(this)"]');
+        if (btnAprobar) { btnAprobar.textContent = '✅ Turno TUR-2026-11873 confirmado'; btnAprobar.disabled = true; }
+    } else if (S.solicitudEnviada && !S.ordenNueva) {
         if (filaPendiente) filaPendiente.classList.remove('hidden');
         if (filaConfirmado) filaConfirmado.classList.add('hidden');
         if (badgeTab1) { badgeTab1.textContent = '1 PENDIENTE'; badgeTab1.className = 'badge yellow'; }
         if (badgeTab3) badgeTab3.textContent = '9 CONFIRMADOS';
+        const btnAprobar = document.querySelector('button[onclick="SM.aprobarGianni(this)"]');
+        if (btnAprobar) { btnAprobar.textContent = 'Aprobar'; btnAprobar.disabled = false; }
+    } else {
+        if (filaPendiente) filaPendiente.classList.add('hidden');
+        if (filaConfirmado) filaConfirmado.classList.add('hidden');
+        if (badgeTab1) { badgeTab1.textContent = '0 PENDIENTES'; badgeTab1.className = 'badge green'; }
+        if (badgeTab3) badgeTab3.textContent = '9 CONFIRMADOS';
+        const btnAprobar = document.querySelector('button[onclick="SM.aprobarGianni(this)"]');
+        if (btnAprobar) { btnAprobar.textContent = 'Aprobar'; btnAprobar.disabled = true; }
     }
     const cuposAdmin = document.getElementById('cupos-admin-jueves');
     if (cuposAdmin) cuposAdmin.textContent = 12 - S.cuposJueves + ' de 12 cupos • ' + S.cuposJueves + ' libres';
+    const kpiAdminJueves = document.getElementById('kpi-admin-jueves');
+    if (kpiAdminJueves) kpiAdminJueves.querySelector('b').textContent = (12 - S.cuposJueves) + ' / 12';
     // 3. Profesional
     const ordenNueva = document.getElementById('orden-nueva');
     if (ordenNueva && S.ordenNueva) {
         ordenNueva.classList.remove('hidden');
-        const badgeAtendiendo = document.getElementById('badge-atendiendo-gianni');
-        if (badgeAtendiendo) {
-            badgeAtendiendo.textContent = 'ATENDIDO';
-            badgeAtendiendo.className = 'badge green';
-        }
         const btnGen = document.querySelector('button[onclick="SM.generarOrden()"]');
         if (btnGen) {
             btnGen.textContent = '✅ Orden SM-8490 emitida';
             btnGen.disabled = true;
         }
     }
+    const badgeAtendiendo = document.getElementById('badge-atendiendo-gianni');
+    if (badgeAtendiendo) {
+        if (S.ordenNueva) {
+            badgeAtendiendo.textContent = 'ATENDIDO';
+            badgeAtendiendo.className = 'badge green';
+        } else if (S.turnoConfirmado && !S.atendidoGianni) {
+            if (S.llegadaGianni === 'en_sala') {
+                badgeAtendiendo.textContent = '🟢 EN SALA (Presente)';
+                badgeAtendiendo.className = 'badge green';
+            } else if (S.llegadaGianni === 'demorado') {
+                badgeAtendiendo.textContent = '⏱ AVISÓ DEMORA';
+                badgeAtendiendo.className = 'badge yellow';
+            } else {
+                badgeAtendiendo.textContent = 'ATENDIENDO';
+                badgeAtendiendo.className = 'badge yellow';
+            }
+        } else {
+            // Sin aprobación del turno no hay atención posible: sin badge de consulta
+            badgeAtendiendo.classList.add('hidden');
+        }
+    }
+    const atendiendo = document.getElementById('atendiendo');
+    if (atendiendo) atendiendo.classList.toggle('hidden', !(S.turnoConfirmado && !S.atendidoGianni));
+    const headerOrdenes = document.getElementById('ordenes-header');
+    if (headerOrdenes) headerOrdenes.textContent = S.ordenNueva ? 'Tenés 2 órdenes vigentes' : 'Tenés 2 órdenes para sacar turno';
     const ordenPaciente = document.getElementById('orden-nueva-paciente');
     if (ordenPaciente && S.ordenNueva) ordenPaciente.classList.remove('hidden');
+    const secOrdenVigente = document.getElementById('orden-vigente');
+    if (secOrdenVigente) secOrdenVigente.classList.toggle('hidden', !!S.ordenNueva);
+    if (secConfirmado && S.ordenNueva) secConfirmado.classList.add('hidden');
 }
 
 window.SM = {
     state: () => S,
     enviarSolicitud() {
+        if (S.turnoConfirmado || S.solicitudEnviada || S.atendidoGianni || S.cuposJueves < 1) return;
         S.solicitudEnviada = true;
         S.bandejaGianni = 'pendiente';
-        S.cuposJueves = Math.max(0, S.cuposJueves - 1); // PRE-RESERVA: Descuenta el cupo de inmediato
+        S.cuposJueves = S.cuposJueves - 1; // PRE-RESERVA: Descuenta el cupo de inmediato
         save(S);
         const el = document.getElementById('solicitud-provisoria');
         if (el) el.scrollIntoView({ behavior: 'smooth' });
+        render();
     },
     aprobarGianni(btn) {
+        if (!(S.solicitudEnviada && S.bandejaGianni === 'pendiente')) return;
         S.bandejaGianni = 'aprobado';
         S.turnoConfirmado = true;
         save(S);
@@ -133,8 +205,10 @@ window.SM = {
             btn.disabled = true;
         }
         alert('Aprobado. Al volver como Paciente, Gianni ya verá su Turno Confirmado (TUR-2026-11873) con QR.');
+        render();
     },
     rechazarGianni() {
+        if (!(S.solicitudEnviada && S.bandejaGianni === 'pendiente')) return;
         const motivo = prompt('Ingrese motivo de rechazo (ej: Sin cupo disponible, Orden vencida, Derivación incompleta):', 'Sin cupo en el bloque solicitado');
         if (motivo) {
             S.bandejaGianni = 'rechazado';
@@ -142,34 +216,55 @@ window.SM = {
             S.cuposJueves = S.cuposJueves + 1; // LIBERACIÓN DE CUPO: Vuelve a sumar +1 libre en agenda
             save(S);
             alert('Solicitud rechazada (' + motivo + '). El cupo fue liberado (+1 libre en la agenda) y la orden física SM-8472 de Gianni sigue vigente para otro bloque.');
+            render();
         }
     },
+    marcarLlegada(estado) {
+        if (!(S.turnoConfirmado && !S.atendidoGianni)) return;
+        S.llegadaGianni = estado;
+        save(S);
+        render();
+    },
     cancelarTurno() {
-        if (confirm('¿Cancelar el turno TUR-2026-11873 de Gianni Z.?')) {
+        if (S.turnoConfirmado && !S.atendidoGianni && confirm('¿Cancelar el turno TUR-2026-11873 de Gianni Ejemplo?')) {
             S.turnoConfirmado = false;
             S.solicitudEnviada = false;
             S.bandejaGianni = 'pendiente';
+            S.llegadaGianni = 'sin_aviso';
             S.cuposJueves = S.cuposJueves + 1; // Libera cupo
             save(S);
             alert('Turno cancelado. Se liberó el cupo del Jueves (+1 libre) y la orden SM-8472 de Gianni sigue vigente.');
+            render();
         }
     },
     generarOrden() {
+        if (S.ordenNueva || !S.turnoConfirmado) return;
         S.ordenNueva = true;
+        S.atendidoGianni = true;
         save(S);
         const el = document.getElementById('orden-nueva');
         if (el) el.scrollIntoView({ behavior: 'smooth' });
+        render();
     },
     marcarControlGuardia() {
         S.controlRealizado = true;
         save(S);
+        render();
+    },
+    cargarNota() {
+        S.pacienteNota = (document.getElementById('nota-paciente') || {}).value || '';
+        save(S);
     },
     reset() {
-        localStorage.removeItem(KEY);
-        S = { ...DEFAULT };
-        save(S);
-        alert('Prototipo reseteado a datos iniciales.');
-        location.reload();
+        const btns = document.querySelectorAll('[onclick*="SM.reset"]');
+        btns.forEach(b => b.classList.add('hidden'));
+        if (confirm('¿Resetear el prototipo a datos iniciales? Se descartan notas y cambios en curso.')) {
+            localStorage.removeItem(KEY);
+            S = { ...DEFAULT };
+            save(S);
+            alert('Prototipo reseteado a datos iniciales.');
+            location.reload();
+        }
     },
 };
 

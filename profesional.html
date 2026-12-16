@@ -13,8 +13,8 @@
     <div class="topbar-inner">
       <div>
         <p class="eyebrow">Hospital Perrando • Salud Mental</p>
-        <h1>Hola, Dra. X</h1>
-        <p class="subtitle">Psicóloga • Profesional tratante</p>
+        <h1>Hola, Lic. Méndez</h1>
+        <p class="subtitle">Psicóloga • Consultorio 17 (Salud Mental)</p>
       </div>
       <span class="badge-proto">PROTOTIPO</span>
     </div>
@@ -24,61 +24,73 @@
     <a class="back" href="index.html">← Cambiar de rol</a>
 
     <section class="hero">
-      <h2>Mi lista de hoy — Jueves 20/11, 13 a 16hs</h2>
-      <p>Es la lista en papel, pero en pantalla. Todos citados a las 13hs. Vos los llamás por orden de prioridad. Cuando
+      <h2>Mi lista de hoy — Jueves 19/11, 13:00 hs (Consultorio 17)</h2>
+      <p>Es la lista en papel, pero en pantalla. Todos citados a las 13:00 hs. Vos los llamás por orden de prioridad.
+        Cuando
         atendés, generás la orden nueva.</p>
     </section>
 
     <div class="kpis">
-      <div class="kpi"><b>12</b><span>Citados hoy</span></div>
+      <div class="kpi"><b>8</b><span>Citados hoy</span></div>
       <div class="kpi"><b>4</b><span>Ya atendidos</span></div>
-      <div class="kpi"><b>7</b><span>En espera</span></div>
+      <div class="kpi"><b>3</b><span>En espera</span></div>
       <div class="kpi"><b>1</b><span>No vino</span></div>
     </div>
 
     <section class="card">
-      <h3>Pacientes de hoy</h3>
+      <h3>Pacientes de hoy — Bloque 13:00 hs</h3>
       <div class="row">
-        <div><strong>1. María L. — 34 años</strong><br><span style="color:#667085">Primera vez • Orden SM-8401 • Llegó
-            12:58</span></div><span class="badge green">ATENDIDA</span>
+        <div><strong>1. María L. — 34 años</strong><br><span style="color:#667085">Primera vez • Orden SM-8401</span>
+        </div><span class="badge green">ATENDIDA</span>
       </div>
       <div class="row">
-        <div><strong>2. Juan P. — 41 años</strong><br><span style="color:#667085">Control • Orden SM-8410 • Llegó
-            13:05</span></div><span class="badge green">ATENDIDA</span>
+        <div><strong>2. Juan P. — 41 años</strong><br><span style="color:#667085">Control • Orden SM-8410</span></div>
+        <span class="badge green">🟢 EN SALA</span>
       </div>
-      <div class="row" style="background:#f0f5ff;padding:12px 10px;border-radius:8px;border-left:4px solid var(--blue);margin-bottom:8px;">
+      <div class="row"
+        style="background:#f0f5ff;padding:12px 10px;border-radius:8px;border-left:4px solid var(--blue);margin-bottom:8px;">
         <div>
           <span class="badge blue" style="font-size:10px;margin-bottom:4px;display:inline-block">CASO TESTIGO</span><br>
-          <strong>3. Gianni Z. — En consultorio • Orden SM-8472 (Ingreso previo SMG-1042)</strong><br>
-          <span style="color:#667085">Control • Orden SM-8472 • Llegó 13:10 • En consultorio</span>
+          <strong>3. Gianni Ejemplo — 35 años • Orden SM-8472</strong><br>
+          <span style="color:#667085">Control • Derivación Guardia SMG-1042</span>
         </div>
         <span class="badge yellow" id="badge-atendiendo-gianni">ATENDIENDO</span>
       </div>
       <div class="row">
-        <div><strong>4. Ana R. — 28 años</strong><br><span style="color:#667085">Primera vez • Orden SM-8475 • En
-            sala</span></div><span class="badge blue">EN ESPERA</span>
+        <div><strong>4. Ana R. — 28 años</strong><br><span style="color:#667085">Primera vez • Orden SM-8475</span>
+        </div><span class="badge green">🟢 EN SALA</span>
       </div>
       <div class="row">
-        <div><strong>5. Carlos M. — 50 años</strong><br><span style="color:#667085">Control • Orden SM-8480 • En
-            sala</span></div><span class="badge blue">EN ESPERA</span>
+        <div><strong>5. Carlos M. — 50 años</strong><br><span style="color:#667085">Control • Orden SM-8480</span></div>
+        <span class="badge yellow">⏱ AVISÓ DEMORA</span>
       </div>
       <div class="row">
-        <div><strong>6. Lucía F. — 22 años</strong><br><span style="color:#667085">Primera vez • Orden SM-8482 • No
-            llegó todavía</span></div><span class="badge red">NO VINO</span>
+        <div><strong>6. Lucía F. — 22 años</strong><br><span style="color:#667085">Primera vez • Orden SM-8482</span>
+        </div><span class="badge blue">⚪ SIN AVISO</span>
       </div>
     </section>
 
-    <section class="card">
-      <h3>Atendiendo ahora: Gianni Z.</h3>
-      <p><strong>Motivo:</strong> Primera consulta ambulatoria • <strong>Orden que trae:</strong> SM-8472 • <strong>Origen:</strong> Derivación Guardia SMG-1042</p>
+    <section class="card" id="atendiendo">
+      <h3>Atendiendo ahora: Gianni Ejemplo</h3>
+      <p><strong>Filiación:</strong> 35 años • DNI: 00.000.000 • <strong>Orden:</strong> SM-8472
+        (Ingreso Guardia SMG-1042)</p>
+
+      <!-- RED DE APOYO Y CONVIVIENTE -->
+      <div
+        style="background:#f8f9fa;border:1px solid #d0d5dd;border-radius:8px;padding:12px;margin:12px 0;font-size:13px;">
+        <p style="margin:0 0 6px;font-weight:700;color:#344054;">👥 Red de apoyo registrada en Guardia (11/11):</p>
+        <p style="margin:0 0 8px;color:#475467;">Rosa Ejemplo (Madre / Conviviente) • Contacto: 000-000-0000 (ejemplo, no
+          operativo)</p>
+      </div>
+
       <label>¿Qué pasó en la consulta?</label>
       <select>
         <option>Control realizado — habilitar orden para Planilla de Diciembre</option>
-        <option>Alta — no necesita nueva orden</option>
-        <option>Derivación a otro profesional</option>
+        <option disabled>Alta — no necesita nueva orden (no disponible en esta demo)</option>
+        <option disabled>Derivación a otro profesional (no disponible en esta demo)</option>
       </select>
       <label>Nota para la orden nueva (opcional)</label>
-      <input type="text" placeholder="Ej: Control en 30 días, terapia semanal">
+      <input type="text" placeholder="Ej: Control en 30 días, psicoterapia semanal">
       <button class="btn-success" style="margin-top:14px" onclick="SM.generarOrden()">Generar nueva orden + QR</button>
       <p style="color:#667085;font-size:13px">
         La orden en papel con firma y sello sigue existiendo. Esto es el espejo digital para que el paciente no la
@@ -90,35 +102,37 @@
       <div class="success">
         <h3 style="margin:0">✅ Orden generada</h3>
         <p>
-          <strong>Orden SM-8490 — Planilla de Diciembre</strong><br>Paciente: Gianni Z. • Profesional: Dra. X • Servicio:
-          Salud Mental
+          <strong>Orden SM-8490 — Planilla de Diciembre</strong><br>Paciente: Gianni Ejemplo • Profesional: Lic.
+          Méndez, Valeria • Consultorio 17
         </p>
         <div class="qr-box">
           <div class="qr">▦</div>
-          <p style="margin:4px 0 0"><strong>QR de la orden</strong><br><span style="color:#667085">SM-8490 • Gianni •
-              Dra. X</span></p>
+          <p style="margin:4px 0 0"><strong>QR de la orden</strong><br><span style="color:#667085">SM-8490 • Gianni Ejemplo • Lic. Méndez</span></p>
         </div>
-        <p style="margin:12px 0 0">Gianni ya la tiene disponible en su celular. No necesita foto ni papel para sacar el próximo
+        <p style="margin:12px 0 0">Gianni ya la tiene disponible en su celular. No necesita foto ni papel para sacar el
+          próximo
           turno, pero igual se lleva el papel firmado.</p>
       </div>
       <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
         <button class="btn-secondary"
           onclick="alert('Prototipo: acá se marcaría Gianni como Atendido y se pasaría al siguiente paciente.')">Terminar
-          y llamar al siguiente →</button>
+          y llamar al siguiente → (no disponible en esta demo)</button>
         <button class="btn-secondary"
           onclick="alert('Prototipo: acá se dejaría la orden abierta para completarla después.')">Dejar orden
-          abierta</button>
+          abierta (no disponible en esta demo)</button>
       </div>
     </section>
 
     <section class="card">
       <h3>Mis próximos bloques</h3>
       <div class="row">
-        <div><strong>Martes 25/11 — 13 a 16hs</strong><br><span style="color:#667085">10 de 12 cupos ocupados</span>
+        <div><strong>Martes 24/11 — 13:00 hs (Consultorio 17)</strong><br><span style="color:#667085">10 de 12 cupos
+            ocupados</span>
         </div><span class="badge yellow">CASI LLENO</span>
       </div>
       <div class="row">
-        <div><strong>Jueves 27/11 — 13 a 16hs</strong><br><span style="color:#667085">3 de 12 cupos ocupados</span>
+        <div><strong>Jueves 26/11 — 13:00 hs (Consultorio 17)</strong><br><span style="color:#667085">3 de 12 cupos
+            ocupados</span>
         </div><span class="badge green">DISPONIBLE</span>
       </div>
     </section>

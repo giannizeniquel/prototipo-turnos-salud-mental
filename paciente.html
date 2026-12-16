@@ -13,8 +13,8 @@
     <div class="topbar-inner">
       <div>
         <p class="eyebrow">Hospital Perrando • Salud Mental</p>
-        <h1>Hola, Gianni</h1>
-        <p class="subtitle">DNI 33.456.789 • Paciente</p>
+        <h1>Hola, Gianni Ejemplo</h1>
+        <p class="subtitle">DNI 00.000.000 • OS: Ninguna</p>
       </div>
       <span class="badge-proto">PROTOTIPO</span>
     </div>
@@ -24,9 +24,12 @@
     <a class="back" href="index.html">← Cambiar de rol</a>
 
     <section class="card" id="recordatorio-guardia" style="background:#eef4ff;border-color:#b2ccff;">
-      <p style="margin:0;color:#1d4ed8;"><strong>🔔 Recordatorio:</strong> El día <strong>jueves 13/11</strong> tenés
+      <p style="margin:0;color:#1d4ed8;"><strong>🔔 Recordatorio:</strong> El día <strong>viernes 13/11</strong> tenés
         turno de <strong>control</strong> en la <strong>Guardia de Salud Mental</strong> (código:
-        <strong>SMG-1042-C</strong>).</p>
+        <strong>SMG-1042-C</strong>).
+      </p>
+      <button class="btn-success" style="margin-top:12px" onclick="SM.marcarControlGuardia()">✅ Marcar control
+        realizado</button>
     </section>
 
     <section class="hero">
@@ -36,22 +39,23 @@
     </section>
 
     <div class="kpis">
-      <div class="kpi"><b>1</b><span>Orden vigente</span></div>
+      <div class="kpi"><b>2</b><span>Órdenes vigentes</span></div>
       <div class="kpi" id="kpi-turno-confirmado"><b>0</b><span>Turno confirmado</span></div>
-      <div class="kpi"><b>5 días</b><span>Para que venza tu orden</span></div>
-      <div class="kpi"><b>Bloque sugerido</b><span>13hs • Dra. X</span></div>
+      <div class="kpi"><b>Bloque sugerido</b><span>Jueves 19/11, 13:00 hs • Lic. Méndez • Consultorio 17</span></div>
     </div>
 
+    <h3 id="ordenes-header">Tenés 2 órdenes para sacar turno</h3>
     <!-- ORDEN VIGENTE -->
-    <section class="card">
+    <section class="card" id="orden-vigente">
       <div class="row" style="border:0;padding-top:0">
-        <h3>Tenés 1 orden para sacar turno</h3>
         <span class="badge green">VIGENTE</span>
       </div>
-      <p><strong>Con tu psicóloga — Dra. X</strong><br>Derivada de tu atención en Guardia. Vigente para la Planilla de
+      <p><strong>Con tu psicóloga — Lic. Méndez, Valeria (Consultorio 17)</strong><br>Derivada de tu atención en
+        Guardia. Vigente para la Planilla de
         Noviembre. Con esta orden podés sacar turno.</p>
-      <p style="color:#667085;font-size:13px">Código para la administrativa: SM-8472 • Derivación: Psicología • Con
-        derivación conjunta a Psiquiatría SM-8473</p>
+      <p style="color:#667085;font-size:13px">Código para la administrativa: SM-8472 • Derivación: Psicología (Cons. 17)
+        • Con
+        derivación conjunta a Psiquiatría SM-8473 (Dra. Benítez — Cons. 3)</p>
       <div style="display:grid;gap:10px">
         <button id="btn-sacar" class="btn-primary"
           onclick="document.getElementById('sacar-turno').classList.remove('hidden'); this.textContent='Elegí un bloque abajo ↓';">Sacar
@@ -62,23 +66,38 @@
       </div>
     </section>
 
+    <!-- ORDEN SM-8473 — PSIQUIATRIA (TARJETA INDEPENDIENTE, AGENDA NO HABILITADA) -->
+    <section class="card" id="sacar-turno-psiquiatria">
+      <div class="row" style="border:0;padding-top:0">
+        <h3>🧪 Orden SM-8473 — Psiquiatría</h3>
+        <span class="badge blue">VIGENTE</span>
+      </div>
+      <p>Con tu psiquiatra — Dra. Benítez (Consultorio 3). Derivada de tu atención en Guardia. El bloque todavía no tiene agenda habilitada. Es una simulación: no se enviará ninguna notificación.</p>
+      <button class="btn-secondary" onclick="document.getElementById('panel-aviso-psiquiatria').classList.remove('hidden')">Sacar turno de Psiquiatría →</button>
+      <div id="panel-aviso-psiquiatria" class="hidden" style="margin-top:12px;padding:12px;background:#fff8e6;border:1px solid #faad14;border-radius:8px;">
+        <p style="margin:0 0 8px;font-size:13px;">La agenda de Psiquiatría aún no está habilitada.</p>
+        <button class="btn-secondary" onclick="document.getElementById('msg-aviso-psiquiatria').classList.remove('hidden')">🔔 Avisarme cuando se habiliten</button>
+        <p id="msg-aviso-psiquiatria" class="hidden" style="margin:8px 0 0;font-size:13px;color:#874d00;">Esto es una simulación: no se enviará ninguna notificación</p>
+      </div>
+    </section>
+
     <!-- SACAR TURNO -->
     <section class="card hidden" id="sacar-turno">
       <h3>Bloques disponibles — Planilla de Noviembre</h3>
       <p>Todos los pacientes de un turno llegan a la misma hora. La profesional los llama por orden de prioridad. No es
         un horario exacto, es un bloque.</p>
 
-      <label><input type="radio" name="bloque" checked style="width:auto"> <strong>Jueves 20/11 — 13 a 16hs — Dra.
-          X</strong> <span class="badge green"><span id="cupos-jueves">Quedan 3 cupos</span></span></label>
-      <label><input type="radio" name="bloque" style="width:auto"> <strong>Martes 25/11 — 13 a 16hs — Dra. X</strong>
-        <span class="badge yellow">Quedan 2 cupos</span></label>
-      <label><input type="radio" name="bloque" style="width:auto"> <strong>Jueves 27/11 — 8 a 11hs — Dr. Y</strong>
-        <span class="badge blue">Quedan 8 cupos</span></label>
-
+      <label><input type="radio" name="bloque" checked style="width:auto"> <strong>Jueves 19/11 — 13:00 hs — Lic.
+          Méndez (Consultorio 17)</strong> <span class="badge green"><span id="cupos-jueves">Quedan 4
+            cupos</span></span></label>
+      <label><input type="radio" name="bloque" disabled style="width:auto"> <strong>Martes 24/11 — 13:00 hs — Lic. Méndez
+          (Consultorio 17)</strong>
+        <span class="badge yellow">Quedan 2 cupos</span> <em>Ejemplo no disponible en esta demo</em></label>
       <label>¿Querés agregar una nota? (opcional)</label>
-      <input type="text" placeholder="Ej: Prefiero a la mañana porque trabajo a la tarde">
+      <input type="text" id="nota-paciente" onchange="SM.cargarNota()" placeholder="Ej: Prefiero a la mañana porque trabajo a la tarde">
 
-      <button class="btn-success" style="margin-top:14px" onclick="SM.enviarSolicitud()">Enviar solicitud de turno — Jueves 20/11, 13hs</button>
+      <button class="btn-success" style="margin-top:14px" onclick="SM.enviarSolicitud()">Enviar solicitud de turno —
+        Jueves 19/11, 13:00 hs (Cons. 17)</button>
     </section>
 
     <!-- SOLICITUD EN REVISIÓN (SIN QR) -->
@@ -87,48 +106,77 @@
         <div>
           <span class="badge yellow">SOLICITUD — EN REVISIÓN</span>
           <h3 style="margin:6px 0 2px;color:#874d00;">🟡 Solicitud SOL-2026-11873</h3>
-          <p style="margin:0;color:#595959;">Jueves 20/11 — Bloque 13 a 16hs — Dra. X (Salud Mental)</p>
+          <p style="margin:0;color:#595959;">Jueves 19/11 — Bloque 13:00 hs — Lic. Méndez, Valeria (Consultorio 17 -
+            Salud Mental)</p>
         </div>
       </div>
       <p style="margin:10px 0 0;font-size:13px;color:#874d00;">
-        Tu lugar en el bloque está pre-reservado mientras Mesa de Entrada valida tu derivación (SM-8472). <strong>El código QR se habilitará en cuanto Mesa de Entrada apruebe tu solicitud.</strong>
+        Tu lugar en el bloque está pre-reservado mientras Mesa de Entrada valida tu derivación (SM-8472). <strong>El
+          código QR se habilitará en cuanto Mesa de Entrada apruebe tu solicitud.</strong>
       </p>
     </section>
 
-    <!-- TURNO CONFIRMADO FIRME (CON QR) -->
-    <section class="card hidden" id="confirmado">
+    <!-- TURNO CONFIRMADO FIRME (CON QR Y AUTO CHECK-IN) -->
+    <section class="card hidden" id="confirmado" style="border-left: 5px solid var(--green);">
       <div class="success">
-        <h3 style="margin:0">✅ Turno — Confirmado • TUR-2026-11873</h3>
-        <p><strong>Jueves 20/11 — Citado a las 13hs — Dra. X — Consultorio Salud Mental</strong><br>Llegá a las 13hs con DNI y tu orden física SM-8472. Te van a llamar por orden de prioridad clínica.</p>
-        <p><strong>Turno: TUR-2026-11873</strong> • Orden: SM-8472. Guardalo o mostrá esta pantalla en mesa de entrada.</p>
+        <span class="badge green">TURNO CONFIRMADO • TUR-2026-11873</span>
+        <div
+          style="margin:12px 0;font-size:13px;line-height:1.7;background:#fff;padding:12px;border-radius:8px;border:1px solid #d0d5dd;">
+          <strong>Servicio:</strong> SALUD MENTAL<br>
+          <strong>Profesional:</strong> MENDEZ, VALERIA (Psicología)<br>
+          <strong>Fecha:</strong> JUEVES 19/11/2026 • <strong>Horario Atención:</strong> 13:00 •
+          <strong>Consultorio:</strong> Consultorio 17<br>
+          <strong>Paciente:</strong> Gianni Ejemplo • <strong>Documento:</strong> DNI 00.000.000 • <strong>OS:</strong> Ninguna
+        </div>
+        <p style="margin:6px 0;font-size:13px;">Llegá a las 13:00 con DNI y tu orden física SM-8472. Se llama por orden
+          de prioridad clínica.</p>
         <div class="qr-box">
           <div class="qr">▦</div>
-          <p style="margin:4px 0 0"><strong>QR de acceso habilitado</strong><br><span style="color:#667085">Turno: TUR-2026-11873 • Orden: SM-8472</span></p>
+          <p style="margin:4px 0 0"><strong>Credencial digital de acceso y respaldo</strong><br><span
+              style="color:#667085">Turno: TUR-2026-11873 • Orden: SM-8472</span></p>
         </div>
       </div>
+
+      <!-- AUTO CHECK-IN Y AVISO DE DEMORA -->
+      <div style="background:#eef4ff;border:1px solid #b2ccff;border-radius:10px;padding:14px;margin-top:14px;">
+        <p style="margin:0 0 4px;font-weight:700;color:#1d4ed8;font-size:14px;">📍 ¿Ya estás en el hospital para tu
+          turno de las 13:00?</p>
+        <p style="margin:0 0 10px;font-size:12px;color:#475467;">Avisar tu estado le permite a la Lic. Méndez organizar
+          la atención del bloque sin esperas.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-success" style="width:auto;flex:1;font-size:13px;padding:8px 12px;"
+            onclick="SM.marcarLlegada('en_sala')">🟢 Ya estoy en sala de espera</button>
+          <button class="btn-secondary" style="width:auto;flex:1;font-size:13px;padding:8px 12px;"
+            onclick="SM.marcarLlegada('demorado')">⏱ Llego con demora</button>
+          <button class="btn-danger" style="width:auto;flex:1;font-size:13px;padding:8px 12px;"
+            onclick="SM.cancelarTurno()">❌ No podré ir</button>
+        </div>
+        <div id="checkin-feedback" style="margin-top:10px;font-size:13px;"></div>
+      </div>
+
       <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
         <button class="btn-secondary"
-          onclick="alert('Prototipo: acá se cancelaría el turno y liberaría el cupo.')">Cancelar turno</button>
-        <button class="btn-secondary" onclick="alert('Prototipo: acá se reprogramaría a otro bloque.')">Cambiar
-          día</button>
+          onclick="alert('Prototipo: acá se reprogramaría a otro bloque disponible de la planilla.')">Cambiar día o
+          bloque</button>
       </div>
     </section>
 
     <section class="card hidden" id="orden-nueva-paciente">
-      <h3>🆕 Nueva orden de la Dra. X</h3>
-      <p><strong>Nueva orden SM-8490 para la Planilla de Diciembre</strong><br>La Dra. X te generó esta orden en tu
-        última consulta.
-        Ya podés usarla para sacar otro turno.</p><span class="badge green">VIGENTE</span>
+      <h3>🆕 Nueva orden de la Lic. Méndez</h3>
+      <p><strong>Nueva orden SM-8490 para la Planilla de Diciembre</strong><br>La Lic. Méndez te generó esta orden en tu
+        última consulta. La planilla de diciembre aún no está cargada.</p><span class="badge green">VIGENTE</span>
     </section>
     <!-- HISTORIAL -->
     <section class="card">
       <h3>Mis órdenes anteriores</h3>
       <div class="row">
-        <div><strong>Orden SM-8201</strong><br><span style="color:#667085">12/09 • Dra. X • Usada el 18/09</span></div>
+        <div><strong>Orden SM-8201</strong><br><span style="color:#667085">12/09 • Lic. Méndez • Usada el 18/09</span>
+        </div>
         <span class="badge blue">USADA</span>
       </div>
       <div class="row">
-        <div><strong>Orden SM-7990</strong><br><span style="color:#667085">02/08 • Dr. Y • Venció sin usar</span></div>
+        <div><strong>Orden SM-7990</strong><br><span style="color:#667085">02/08 • Dra. Benítez • Venció sin usar</span>
+        </div>
         <span class="badge red">VENCIDA</span>
       </div>
     </section>

@@ -3,7 +3,7 @@
 Prototipo navegable del flujo **Paciente → Administrativa → Profesional** para Salud Mental, Hospital Dr. Julio C. Perrando, Resistencia, Chaco.
 
 > **Esto es un boceto, no el sistema real.**
-> Datos inventados (Gianni, Dra. X, orden SM-8472, protocolo 2026-11873).
+> Datos inventados (Gianni Ejemplo, Lic. Méndez, orden SM-8472, protocolo 2026-11873).
 > Guarda solo en este navegador con localStorage para simular persistencia. No guarda en servidor, no pide login, no se conecta a Tu Gobierno Digital (TGD).
 
 ## Para qué sirve
@@ -41,20 +41,20 @@ python3 -m http.server 8000
 | --------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | `index.html`          | Pantalla de inicio — elige rol: Paciente / Administrativa / Profesional                                           |
 | `style.css`           | Estilos vanilla, mobile-first, botones grandes                                                                    |
-| `paciente.html`       | Gianni: ve orden SM-8472 vigente, saca turno Jueves 20/11 13hs, ve protocolo 2026-11873 + QR                      |
-| `profesional.html`    | Dra. X: lista de hoy 12 citados a las 13hs, atiende a Gianni, genera orden SM-8490 + QR                           |
-| `administrativo.html` | María: bandeja 3 solicitudes, agenda por bloques, órdenes recientes, crear / cancelar bloque entero               |
+| `paciente.html`       | Gianni: ve sus órdenes SM-8472 y SM-8473 vigentes, saca turno Jueves 19/11 13:00 hs, ve protocolo 2026-11873 + QR                      |
+| `profesional.html`    | Lic. Méndez: lista de hoy 8 citados a las 13:00 hs, atiende a Gianni, genera orden SM-8490 + QR                           |
+| `administrativo.html` | María: bandeja de solicitudes (Noviembre + Diciembre), agenda por bloques, órdenes recientes, crear / cancelar bloque entero               |
 | `app.js`              | Persistencia simulada con localStorage — hace que lo que hacés en un rol se vea en los otros, en el mismo celular |
 | `README.md`           | Este archivo                                                                                                      |
 
 ## El caso de ejemplo (el mismo en los 3 roles)
 
-- **Paciente:** Gianni Z., DNI 33.456.789
-- **Profesional:** Dra. X, Psicóloga
-- **Orden:** SM-8472, creada 10/11, vence 17/11, vigente
-- **Bloque:** Jueves 20/11, 13 a 16hs, Dra. X, 12 cupos, quedan 4
-- **Turno:** Jueves 20/11, 13hs, protocolo 2026-11873
-- **Orden nueva:** SM-8490, vigente hasta 20/12 (la genera la Dra. X en consulta)
+- **Paciente:** Gianni Ejemplo, DNI 00.000.000
+- **Profesionales:** Lic. Méndez, Valeria (Psicología, Consultorio 17) • Dra. Benítez, Sofía (Psiquiatría, Consultorio 3)
+- **Órdenes:** SM-8472 (Psicología) y SM-8473 (Psiquiatría), vigentes desde 11/11
+- **Bloque:** Jueves 19/11, a las 13:00 hs, Lic. Méndez, 12 cupos, quedan 4
+- **Turno:** Jueves 19/11, 13:00 hs, protocolo 2026-11873
+- **Orden nueva:** SM-8490, vigente hasta 20/12 (la genera la Lic. Méndez en consulta)
 
 ## Mapa de flujos — por dónde empieza y cómo se conectan
 
@@ -66,7 +66,7 @@ Por dónde empieza cada persona:
 
 - **Primera vez, nunca tuvo orden:** empieza en Flujo 0 Guardia. Ejemplo: Ana R.
 - **Ya tiene orden vigente:** empieza en Flujo 1 Paciente. Ejemplo: Gianni con SM-8472.
-- **Ya tiene turno y va a consulta:** entra en Flujo 3 Profesional, lo atiende la Dra. X.
+- **Ya tiene turno y va a consulta:** entra en Flujo 3 Profesional, lo atiende la Lic. Méndez.
 - **Administrativa:** entra en cualquier momento en Flujo 2, para validar, aprobar, reprogramar, crear o cancelar bloque.
 
 Ningún flujo borra al anterior. Flujo 0 genera la primera orden. Flujo 3 genera la orden nueva. Las dos vuelven a Flujo 1.
@@ -79,20 +79,20 @@ Ningún flujo borra al anterior. Flujo 0 genera la primera orden. Flujo 3 genera
 4. **Salen con 3 salidas juntas:**
     - Medicación: le proveen medicación al instante, con receta firmada en papel y indicaciones. En prototipo solo se muestra "Receta entregada en papel firmada". No se guarda droga, dosis ni indicaciones.
     - Control en Guardia: le indican fecha y hora para volver a control a la Guardia.
-    - Derivación: le dan receta para solicitar turno con psicólogo y psiquiatra. Esa es la orden de derivación, por ejemplo SM-8472, con código y QR.
+    - Derivación: le dan receta para solicitar turno con psicólogo y psiquiatra. Esa es la orden de derivación, por ejemplo SM-8472 (Psicología) y SM-8473 (Psiquiatría), con código y QR.
 
 Flujo 0 termina donde empieza Flujo 1. Ana R. es una paciente que acaba de salir de Flujo 0.
 
 ## Flujo 1 — Paciente con orden, pide turno
 
-**Quién:** Gianni Z., DNI 33.456.789, con orden SM-8472 vigente.
+**Quién:** Gianni Ejemplo, DNI 00.000.000, con órdenes SM-8472 y SM-8473 vigentes.
 **Dónde:** `paciente.html`
 
 **Qué puede hacer:**
 
 - Ver sus órdenes: vigente, usada, vencida.
 - Ver detalle y QR de la orden vigente.
-- Elegir bloque: Jueves 20/11 13 a 16hs, Martes 25/11 13 a 16hs, Jueves 27/11 8 a 11hs.
+- Elegir bloque: Jueves 19/11 a las 13:00 hs, Martes 24/11 a las 13:00 hs (no disponible en esta demo), Jueves 26/11 a las 13:00 hs.
 - Agregar nota opcional, por ejemplo "Prefiero a la mañana porque trabajo a la tarde".
 - Confirmar turno, ver turno confirmado con protocolo 2026-11873 + QR.
 - Cancelar turno, cambiar día.
@@ -116,14 +116,14 @@ Flujo 0 termina donde empieza Flujo 1. Ana R. es una paciente que acaba de salir
 
 **Qué puede hacer:**
 
-- Ver bandeja de solicitudes pendientes: 1. Gianni sacar turno, 2. Ana R. primera vez, 3. Carlos M. reprogramar.
+- Ver bandeja de solicitudes: Gianni (Noviembre, pendiente de aprobar); Ana R., Carlos M. y Lucía F. (Diciembre, en espera de planilla).
 - Aprobar solicitud de Gianni, pedir más info, rechazar con motivo.
 - Validar y crear orden para Ana R., primera vez sin orden, con DNI + derivación adjunta.
-- Mover turno de Carlos M. de Jueves 20/11 a Martes 25/11, liberar cupo del Jueves.
-- Ver agenda por bloques: Jueves 20/11 9 de 12, Martes 25/11 10 de 12, Jueves 27/11 4 de 12.
+- Mover turno y liberar cupo: de Jueves 19/11 a Martes 24/11.
+- Ver agenda por bloques: Jueves 19/11 8 de 12, Martes 24/11 10 de 12, Jueves 26/11 3 de 12.
 - Crear nuevo bloque: día, horario, profesional, cupo máximo.
 - Cancelar bloque entero: avisa a los 12 y los deja para reubicar, no cancela de a uno.
-- Ver órdenes recientes: SM-8472, SM-8480, SM-8201.
+- Ver órdenes recientes: SM-8472, SM-8480, SM-8301.
 
 **Qué debe hacer:**
 
@@ -140,20 +140,20 @@ Flujo 0 termina donde empieza Flujo 1. Ana R. es una paciente que acaba de salir
 
 ## Flujo 3 — Profesional atiende y genera orden nueva
 
-**Quién:** Dra. X, Psicóloga, profesional tratante.
+**Quién:** Lic. Méndez, Valeria, Psicología, profesional tratante.
 **Dónde:** `profesional.html`
 
 **Qué puede hacer:**
 
-- Ver lista de hoy: Jueves 20/11, 13 a 16hs, 12 citados a las 13hs, 4 ya atendidos, 7 en espera, 1 no vino.
+- Ver lista de hoy: Jueves 19/11, a las 13:00 hs, 8 citados, 4 ya atendidos, 3 en espera, 1 no vino.
 - Ver pacientes de hoy con orden y hora de llegada.
-- Atender a Gianni, que está en consultorio, marcar ATENDIENDO.
-- Elegir qué pasó en consulta: Control realizado necesita nueva orden, Alta no necesita nueva orden, Derivación a otro profesional.
+- Atender a Gianni (solo con turno confirmado y no atendido), marcar ATENDIENDO.
+- Elegir qué pasó en consulta: Control realizado necesita nueva orden (Alta y Derivación no disponibles en esta demo).
 - Agregar nota opcional para la orden nueva.
 - Generar nueva orden + QR, por ejemplo SM-8490 vigente hasta 20/12.
-- Dejar orden abierta para completarla después.
-- Terminar y llamar al siguiente.
-- Ver próximos bloques: Martes 25/11 10 de 12, Jueves 27/11 3 de 12.
+- Dejar orden abierta para completarla después (no disponible en esta demo).
+- Terminar y llamar al siguiente (no disponible en esta demo).
+- Ver próximos bloques: Martes 24/11 10 de 12, Jueves 26/11 3 de 12.
 
 **Qué debe hacer:**
 
@@ -172,10 +172,10 @@ Flujo 0 termina donde empieza Flujo 1. Ana R. es una paciente que acaba de salir
 1. Ana R. llega por primera vez a Guardia, Flujo 0, le dan derivación para Psicólogo.
 2. Ana R. entra como Paciente, Flujo 1, con DNI + derivación, saca turno.
 3. María, Flujo 2, valida DNI + derivación, aprueba, ve la agenda.
-4. Dra. X, Flujo 3, atiende a Ana R., genera orden nueva.
+4. Lic. Méndez, Flujo 3, atiende a Ana R., genera orden nueva.
 5. Ana R. vuelve a Flujo 1, ya tiene orden nueva vigente, puede sacar otro turno.
 
-Gianni ya está en el paso 2 de ese ejemplo, con SM-8472. Carlos M. está en el paso de reprogramar, dentro de Flujo 2.
+Gianni ya está en el paso 2 de ese ejemplo, con SM-8472. Carlos M. tiene una solicitud de Diciembre en espera de planilla, dentro de Flujo 2.
 
 ## Canal, horario y orden en papel — reglas para todos los flujos
 
@@ -188,11 +188,11 @@ Gianni ya está en el paso 2 de ese ejemplo, con SM-8472. Carlos M. está en el 
 
 ## Cómo mostrarlo en la reunión con la jefa — 5 minutos
 
-1. **1 min — Profesional:** Entrar como Dra. X → Atender a Gianni → Generar orden SM-8490 con QR.
-2. **2 min — Paciente:** Entrar como Gianni → Ver orden vigente → Sacar turno Jueves 13hs → Ver turno confirmado + protocolo.
+1. **1 min — Profesional:** Entrar como Lic. Méndez → Atender a Gianni → Generar orden SM-8490 con QR.
+2. **2 min — Paciente:** Entrar como Gianni → Ver orden vigente → Sacar turno Jueves 19/11 13:00 hs → Ver turno confirmado + protocolo.
 3. **2 min — Administrativa:** Entrar como María → Aprobar solicitud → Ver agenda por bloques → Mostrar Cancelar bloque entero.
 
-**Si hay 2 minutos más, mostrar Flujo 0:** Contar con Ana R. como ejemplo, primera vez por Guardia → le dan derivación → con esa derivación saca turno. No hace falta pantalla nueva para contarlo, se cuenta con la bandeja de María donde Ana R. ya aparece como primera vez.
+**Si hay 2 minutos más, mostrar Flujo 0:** Contar con Ana R. como ejemplo, primera vez por Guardia → le dan derivación → con esa derivación saca turno. No hace falta pantalla nueva para contarlo, se cuenta con la bandeja de María donde Ana R. ya aparece como solicitud de Diciembre en espera de planilla.
 
 ## Reglas que el prototipo ya respeta
 
@@ -204,7 +204,7 @@ Gianni ya está en el paso 2 de ese ejemplo, con SM-8472. Carlos M. está en el 
 
 ## Persistencia simulada (localStorage)
 
-`app.js` guarda en `localStorage` la clave `turnos-sm-prototipo-v1`: si Gianni confirma turno, la administrativa lo ve aprobado; si la Dra. X genera SM-8490, Gianni la ve como nueva orden. Es solo en el mismo navegador/celular. Botón “Resetear prototipo” vuelve a los datos iniciales. En el sistema real esto lo hace PostgreSQL con lock y auditoría.
+`app.js` guarda en `localStorage` la clave `turnos-sm-prototipo-v1`: si Gianni confirma turno, la administrativa lo ve aprobado; si la Lic. Méndez genera SM-8490, Gianni la ve como nueva orden. Es solo en el mismo navegador/celular. Botón “Resetear prototipo” vuelve a los datos iniciales. En el sistema real esto lo hace PostgreSQL con lock y auditoría.
 
 ## Qué NO hace este prototipo
 
