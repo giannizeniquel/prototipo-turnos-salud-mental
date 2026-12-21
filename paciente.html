@@ -162,9 +162,52 @@
     </section>
 
     <section class="card hidden" id="orden-nueva-paciente">
+      <div class="row" style="border:0;padding-top:0">
+        <span class="badge green">VIGENTE</span>
+      </div>
       <h3>🆕 Nueva orden de la Lic. Méndez</h3>
       <p><strong>Nueva orden SM-8490 para la Planilla de Diciembre</strong><br>La Lic. Méndez te generó esta orden en tu
-        última consulta. La planilla de diciembre aún no está cargada.</p><span class="badge green">VIGENTE</span>
+        última consulta.</p>
+      <p id="dic-estado" style="margin:0 0 4px;font-weight:600;">Orden vigente, sin turnos disponibles todavía.</p>
+      <p id="dic-detalle" style="margin:0 0 12px;color:#667085;font-size:13px;">Sin turnos disponibles, planilla no
+        cargada. Todavía no hay turnos publicados.</p>
+      <button id="btn-avisame-dic" class="btn-secondary" onclick="SM.avisarPlanilla()">🔔 Avisame cuando se
+        publique</button>
+    </section>
+
+    <!-- BLOQUES DE DICIEMBRE (aparecen cuando María publica la planilla) -->
+    <section class="card hidden" id="sacar-turno-dic">
+      <h3>Bloques disponibles — Planilla de Diciembre</h3>
+      <p>Todos los pacientes del bloque llegan a la misma hora. La profesional los llama por prioridad clínica.</p>
+      <label><input type="radio" name="bloque-dic" checked style="width:auto">
+        <strong>Jueves 17/12 — 13:00 hs — Lic. Méndez (Consultorio 17)</strong>
+        <span class="badge green"><span id="cupos-dic-paciente">Quedan 12 cupos</span></span></label>
+      <button class="btn-success" style="margin-top:14px" onclick="SM.pedirTurnoDiciembre()">Pedir turno — Jueves 17/12,
+        13:00 hs (Cons. 17)</button>
+    </section>
+
+    <!-- TURNO DE DICIEMBRE CONFIRMADO (CON PROTOCOLO Y QR) -->
+    <section class="card hidden" id="confirmado-dic" style="border-left: 5px solid var(--green);">
+      <div class="success">
+        <span class="badge green">TURNO CONFIRMADO • TUR-2026-11890</span>
+        <div
+          style="margin:12px 0;font-size:13px;line-height:1.7;background:#fff;padding:12px;border-radius:8px;border:1px solid #d0d5dd;">
+          <strong>Servicio:</strong> SALUD MENTAL<br>
+          <strong>Profesional:</strong> MENDEZ, VALERIA (Psicología)<br>
+          <strong>Fecha:</strong> JUEVES 17/12/2026 • <strong>Horario Atención:</strong> 13:00 •
+          <strong>Consultorio:</strong> Consultorio 17<br>
+          <strong>Paciente:</strong> Gianni Ejemplo • <strong>Documento:</strong> DNI 00.000.000 • <strong>OS:</strong>
+          Ninguna<br>
+          <strong>Protocolo:</strong> 2026-11890
+        </div>
+        <p style="margin:6px 0;font-size:13px;">Llegá a las 13:00 con DNI y tu orden en papel SM-8490. Se llama por orden
+          de prioridad clínica.</p>
+        <div class="qr-box">
+          <div class="qr">▦</div>
+          <p style="margin:4px 0 0"><strong>Credencial digital de acceso y respaldo</strong><br><span
+              style="color:#667085">Turno: TUR-2026-11890 • Orden: SM-8490</span></p>
+        </div>
+      </div>
     </section>
     <!-- HISTORIAL -->
     <section class="card">

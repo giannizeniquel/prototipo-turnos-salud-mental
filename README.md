@@ -37,15 +37,15 @@ python3 -m http.server 8000
 
 ## Archivos
 
-| Archivo               | Qué es                                                                                                            |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `index.html`          | Pantalla de inicio — elige rol: Paciente / Administrativa / Profesional                                           |
-| `style.css`           | Estilos vanilla, mobile-first, botones grandes                                                                    |
-| `paciente.html`       | Gianni: ve sus órdenes SM-8472 y SM-8473 vigentes, saca turno Jueves 19/11 13:00 hs, ve protocolo 2026-11873 + QR                      |
-| `profesional.html`    | Lic. Méndez: lista de hoy 8 citados a las 13:00 hs, atiende a Gianni, genera orden SM-8490 + QR                           |
-| `administrativo.html` | María: bandeja de solicitudes (Noviembre + Diciembre), agenda por bloques, órdenes recientes, crear / cancelar bloque entero               |
-| `app.js`              | Persistencia simulada con localStorage — hace que lo que hacés en un rol se vea en los otros, en el mismo celular |
-| `README.md`           | Este archivo                                                                                                      |
+| Archivo               | Qué es                                                                                                                                                                                                |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `index.html`          | Pantalla de inicio — elige rol: Paciente / Administrativa / Profesional                                                                                                                               |
+| `style.css`           | Estilos vanilla, mobile-first, botones grandes                                                                                                                                                        |
+| `paciente.html`       | Gianni: ve sus órdenes SM-8472 y SM-8473 vigentes, saca turno Jueves 19/11 13:00 hs, ve protocolo 2026-11873 + QR; con la planilla de Diciembre publicada saca turno Jueves 17/12 y ve TUR-2026-11890 |
+| `profesional.html`    | Lic. Méndez: lista de hoy 8 citados a las 13:00 hs, atiende a Gianni, genera orden SM-8490 + QR aunque la planilla de Diciembre no esté publicada                                                     |
+| `administrativo.html` | María: bandeja de Noviembre, publicar la planilla de Diciembre, agenda por bloques, órdenes recientes, crear / cancelar bloque entero                                                                 |
+| `app.js`              | Persistencia simulada con localStorage — hace que lo que hacés en un rol se vea en los otros, en el mismo celular                                                                                     |
+| `README.md`           | Este archivo                                                                                                                                                                                          |
 
 ## El caso de ejemplo (el mismo en los 3 roles)
 
@@ -96,6 +96,8 @@ Flujo 0 termina donde empieza Flujo 1. Ana R. es una paciente que acaba de salir
 - Agregar nota opcional, por ejemplo "Prefiero a la mañana porque trabajo a la tarde".
 - Confirmar turno, ver turno confirmado con protocolo 2026-11873 + QR.
 - Cancelar turno, cambiar día.
+- Ver la orden nueva SM-8490 en su perfil aunque la planilla de Diciembre todavía no esté publicada: dice "Orden vigente, sin turnos disponibles todavía" y ofrece "Avisame cuando se publique".
+- Con la planilla de Diciembre publicada: bloque Jueves 17/12 a las 13:00 hs (Lic. Méndez, Cons. 17), pedir turno y ver TUR-2026-11890 con protocolo 2026-11890 + QR.
 
 **Qué debe hacer:**
 
@@ -106,6 +108,7 @@ Flujo 0 termina donde empieza Flujo 1. Ana R. es una paciente que acaba de salir
 **Qué NO puede hacer en prototipo:**
 
 - No puede sacar turno sin orden vigente.
+- No puede sacar turno si la planilla del mes todavía no está publicada. No se crea solicitud ni cola de espera: solo puede pedir que le avisen.
 - No puede sacar turno en el pasado, solo hacia adelante.
 - No puede ver historia clínica, no hay. No puede ver medicación, no hay.
 
@@ -116,11 +119,12 @@ Flujo 0 termina donde empieza Flujo 1. Ana R. es una paciente que acaba de salir
 
 **Qué puede hacer:**
 
-- Ver bandeja de solicitudes: Gianni (Noviembre, pendiente de aprobar); Ana R., Carlos M. y Lucía F. (Diciembre, en espera de planilla).
+- Ver bandeja de solicitudes de Noviembre: Gianni (pendiente de aprobar).
+- Publicar la planilla de Diciembre desde el banner de estado de planillas. Hasta que no la publica, el paciente no puede pedir turno: no hay estado "en espera de planilla" ni se crea solicitud.
 - Aprobar solicitud de Gianni, pedir más info, rechazar con motivo.
 - Validar y crear orden para Ana R., primera vez sin orden, con DNI + derivación adjunta.
 - Mover turno y liberar cupo: de Jueves 19/11 a Martes 24/11.
-- Ver agenda por bloques: Jueves 19/11 8 de 12, Martes 24/11 10 de 12, Jueves 26/11 3 de 12.
+- Ver agenda por bloques: Jueves 19/11 8 de 12, Martes 24/11 10 de 12, Jueves 17/12 (aparece al publicar la planilla; al confirmar Gianni queda 1 de 12 ocupados y 11 libres).
 - Crear nuevo bloque: día, horario, profesional, cupo máximo.
 - Cancelar bloque entero: avisa a los 12 y los deja para reubicar, no cancela de a uno.
 - Ver órdenes recientes: SM-8472, SM-8480, SM-8301.
@@ -150,7 +154,7 @@ Flujo 0 termina donde empieza Flujo 1. Ana R. es una paciente que acaba de salir
 - Atender a Gianni (solo con turno confirmado y no atendido), marcar ATENDIENDO.
 - Elegir qué pasó en consulta: Control realizado necesita nueva orden (Alta y Derivación no disponibles en esta demo).
 - Agregar nota opcional para la orden nueva.
-- Generar nueva orden + QR, por ejemplo SM-8490 vigente hasta 20/12.
+- Generar nueva orden + QR, por ejemplo SM-8490 vigente hasta 20/12, aunque la planilla de Diciembre todavía no esté publicada: la orden se emite igual, sin planilla el paciente la ve pero no puede pedir turno.
 - Dejar orden abierta para completarla después (no disponible en esta demo).
 - Terminar y llamar al siguiente (no disponible en esta demo).
 - Ver próximos bloques: Martes 24/11 10 de 12, Jueves 26/11 3 de 12.
@@ -175,7 +179,7 @@ Flujo 0 termina donde empieza Flujo 1. Ana R. es una paciente que acaba de salir
 4. Lic. Méndez, Flujo 3, atiende a Ana R., genera orden nueva.
 5. Ana R. vuelve a Flujo 1, ya tiene orden nueva vigente, puede sacar otro turno.
 
-Gianni ya está en el paso 2 de ese ejemplo, con SM-8472. Carlos M. tiene una solicitud de Diciembre en espera de planilla, dentro de Flujo 2.
+Gianni ya está en el paso 2 de ese ejemplo, con SM-8472. Cuando la Lic. Méndez genera SM-8490, Gianni la ve en su perfil aunque la planilla de Diciembre no esté publicada: la orden dice "Orden vigente, sin turnos disponibles todavía" y solo puede tocar "Avisame cuando se publique". Cuando María publica la planilla de Diciembre aparece el bloque Jueves 17/12 y recién ahí Gianni pide turno y ve TUR-2026-11890 con QR.
 
 ## Canal, horario y orden en papel — reglas para todos los flujos
 
@@ -188,11 +192,12 @@ Gianni ya está en el paso 2 de ese ejemplo, con SM-8472. Carlos M. tiene una so
 
 ## Cómo mostrarlo en la reunión con la jefa — 5 minutos
 
-1. **1 min — Profesional:** Entrar como Lic. Méndez → Atender a Gianni → Generar orden SM-8490 con QR.
-2. **2 min — Paciente:** Entrar como Gianni → Ver orden vigente → Sacar turno Jueves 19/11 13:00 hs → Ver turno confirmado + protocolo.
-3. **2 min — Administrativa:** Entrar como María → Aprobar solicitud → Ver agenda por bloques → Mostrar Cancelar bloque entero.
+1. **1 min — Profesional:** Entrar como Lic. Méndez → Atender a Gianni → Generar orden SM-8490 con QR (se emite aunque la planilla de Diciembre no esté publicada).
+2. **1 min — Paciente:** Entrar como Gianni → Ver la orden SM-8490 → Mostrar que sin planilla no hay botón de pedir turno, solo "Avisame cuando se publique" → Tocar el aviso y volver a entrar: queda guardado.
+3. **2 min — Administrativa:** Entrar como María → Publicar la planilla de Diciembre → Ver el bloque Jueves 17/12 en la agenda → Aprobar solicitud de Noviembre → Mostrar Cancelar bloque entero.
+4. **1 min — Paciente otra vez:** Volver a Gianni → "Ya hay turnos publicados" → Pedir turno Jueves 17/12 13:00 hs → Ver TUR-2026-11890 + protocolo + QR.
 
-**Si hay 2 minutos más, mostrar Flujo 0:** Contar con Ana R. como ejemplo, primera vez por Guardia → le dan derivación → con esa derivación saca turno. No hace falta pantalla nueva para contarlo, se cuenta con la bandeja de María donde Ana R. ya aparece como solicitud de Diciembre en espera de planilla.
+**Si hay 2 minutos más, mostrar Flujo 0:** Contar con Ana R. como ejemplo, primera vez por Guardia → le dan derivación → con esa derivación saca turno. No hace falta pantalla nueva para contarlo, se cuenta con Ana R. en la lista de hoy de la Lic. Méndez. Sin planilla publicada no aparece solicitud en la bandeja de María: el paciente solo puede pedir que le avisen.
 
 ## Reglas que el prototipo ya respeta
 
@@ -204,13 +209,14 @@ Gianni ya está en el paso 2 de ese ejemplo, con SM-8472. Carlos M. tiene una so
 
 ## Persistencia simulada (localStorage)
 
-`app.js` guarda en `localStorage` la clave `turnos-sm-prototipo-v1`: si Gianni confirma turno, la administrativa lo ve aprobado; si la Lic. Méndez genera SM-8490, Gianni la ve como nueva orden. Es solo en el mismo navegador/celular. Botón “Resetear prototipo” vuelve a los datos iniciales. En el sistema real esto lo hace PostgreSQL con lock y auditoría.
+`app.js` guarda en `localStorage` la clave `turnos-sm-prototipo-v1`: si Gianni confirma turno, la administrativa lo ve aprobado; si la Lic. Méndez genera SM-8490, Gianni la ve como nueva orden; si Gianni toca "Avisame cuando se publique", queda guardado; y si María publica la planilla de Diciembre, Gianni ve "Ya hay turnos publicados" y puede pedir turno. Es solo en el mismo navegador/celular. Botón “Resetear prototipo” vuelve a los datos iniciales. En el sistema real esto lo hace PostgreSQL con lock y auditoría.
 
 ## Qué NO hace este prototipo
 
 - No guarda datos reales
 - No tiene login / TGD
 - No manda WhatsApp real
+- No manda avisos reales: "Avisame cuando se publique" es solo una marca guardada en localStorage, no una notificación
 - No tiene base de datos
 - No controla cupos de verdad (si dos personas aprietan al mismo tiempo, no hay lock — eso sí va en el sistema real con PostgreSQL)
 

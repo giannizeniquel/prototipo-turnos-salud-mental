@@ -27,6 +27,12 @@ const DEFAULT = {
     ordenNueva: false, // SM-8490 (Diciembre)
     atendidoGianni: false,
     planillaMes: 'Noviembre 2026',
+    // Planilla de Diciembre: la publica María; sin publicar no se puede pedir turno
+    planillaDiciembrePublicada: false,
+    avisoPlanilla: false,        // el paciente tocó "Avisame cuando se publique"
+    turnoDicConfirmado: false,
+    protocoloDic: '2026-11890',
+    cuposDic: 12,
     // Auto Check-in para el día del turno
     llegadaGianni: 'sin_aviso', // 'sin_aviso' | 'en_sala' | 'demorado'
     pacienteNota: '', // nota opcional en curso (borrador protegido)
@@ -181,6 +187,58 @@ function render() {
     const secOrdenVigente = document.getElementById('orden-vigente');
     if (secOrdenVigente) secOrdenVigente.classList.toggle('hidden', !!S.ordenNueva);
     if (secConfirmado && S.ordenNueva) secConfirmado.classList.add('hidden');
+
+    renderPlanillaDiciembre();
+}
+
+// Planilla de Diciembre: María publica, el paciente pide turno o pide aviso
+function renderPlanillaDiciembre() {
+    // Lado administrativa: estado de la planilla y bloque de Diciembre
+    const estadoPlanilla = document.getElementById('estado-planilla-dic');
+    if (estadoPlanilla) estadoPlanilla.textContent = S.planillaDiciembrePublicada ? 'Publicada' : 'Sin publicar';
+
+    const btnPublicar = document.getElementById('btn-publicar-dic');
+    if (btnPublicar) {
+        btnPublicar.textContent = S.planillaDiciembrePublicada ? '✅ Planilla de Diciembre publicada' : 'Publicar planilla de Diciembre';
+        btnPublicar.disabled = S.planillaDiciembrePublicada;
+    }
+
+    const filaBloqueDic = document.getElementById('fila-bloque-dic');
+    if (filaBloqueDic) filaBloqueDic.classList.toggle('hidden', !S.planillaDiciembrePublicada);
+
+    const cuposDicEl = document.getElementById('cupos-dic');
+    if (cuposDicEl) cuposDicEl.textContent = (12 - S.cuposDic) + ' de 12 ocupados • ' + S.cuposDic + ' libres';
+
+    // Lado paciente: la orden SM-8490 se ve siempre, pero sin planilla no se puede pedir turno
+    const estadoDic = document.getElementById('dic-estado');
+    if (estadoDic) {
+        estadoDic.textContent = S.planillaDiciembrePublicada
+            ? 'Ya hay turnos publicados.'
+            : 'Orden vigente, sin turnos disponibles todavía.';
+    }
+
+    const detalleDic = document.getElementById('dic-detalle');
+    if (detalleDic) {
+        detalleDic.textContent = S.planillaDiciembrePublicada
+            ? 'Planilla de Diciembre publicada. Elegí un bloque abajo para sacar turno.'
+            : 'Sin turnos disponibles, planilla no cargada. Todavía no hay turnos publicados.';
+    }
+
+    const btnAvisame = document.getElementById('btn-avisame-dic');
+    if (btnAvisame) {
+        btnAvisame.classList.toggle('hidden', S.planillaDiciembrePublicada);
+        btnAvisame.disabled = S.avisoPlanilla;
+        btnAvisame.textContent = S.avisoPlanilla ? '🔔 Te avisaremos cuando se publique' : '🔔 Avisame cuando se publique';
+    }
+
+    const secSacarDic = document.getElementById('sacar-turno-dic');
+    if (secSacarDic) secSacarDic.classList.toggle('hidden', !(S.ordenNueva && S.planillaDiciembrePublicada) || S.turnoDicConfirmado);
+
+    const secConfirmadoDic = document.getElementById('confirmado-dic');
+    if (secConfirmadoDic) secConfirmadoDic.classList.toggle('hidden', !S.turnoDicConfirmado);
+
+    const cuposDicPaciente = document.getElementById('cupos-dic-paciente');
+    if (cuposDicPaciente) cuposDicPaciente.textContent = 'Quedan ' + S.cuposDic + ' cupos';
 }
 
 window.SM = {
@@ -245,6 +303,26 @@ window.SM = {
         const el = document.getElementById('orden-nueva');
         if (el) el.scrollIntoView({ behavior: 'smooth' });
         render();
+    },
+    // El paciente pide que le avisen cuando María publique la planilla (queda guardado)
+    avisarPlanilla() {
+        S.avisoPlanilla = true;
+        save(S);
+    },
+    // María publica la planilla de Diciembre: desde acá el paciente ya puede pedir turno
+    publicarPlanillaDiciembre() {
+        if (S.planillaDiciembrePublicada) return;
+        S.planillaDiciembrePublicada = true;
+        save(S);
+        alert('Planilla de Diciembre publicada. Los pacientes que pidieron aviso ya la ven en su perfil.');
+    },
+    pedirTurnoDiciembre() {
+        if (!S.planillaDiciembrePublicada || S.turnoDicConfirmado || S.cuposDic < 1) return;
+        S.turnoDicConfirmado = true;
+        S.cuposDic = S.cuposDic - 1; // Descuenta el cupo de Diciembre
+        save(S);
+        const el = document.getElementById('confirmado-dic');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
     },
     marcarControlGuardia() {
         S.controlRealizado = true;

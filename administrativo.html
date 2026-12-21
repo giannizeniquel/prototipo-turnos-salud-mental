@@ -44,8 +44,12 @@
         Planillas del Servicio:</p>
       <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13px;">
         <span>🟢 <strong>Planilla Noviembre 2026:</strong> Publicada y Abierta</span>
-        <span>🟡 <strong>Planilla Diciembre 2026:</strong> Aún no cargada (3 solicitudes en espera)</span>
+        <span>🟡 <strong>Planilla Diciembre 2026:</strong> <span id="estado-planilla-dic">Sin publicar</span></span>
+        <button id="btn-publicar-dic" class="btn-success" style="width:auto;font-size:12px;padding:6px 12px;"
+          onclick="SM.publicarPlanillaDiciembre()">Publicar planilla de Diciembre</button>
       </div>
+      <p style="margin:8px 0 0;font-size:12px;color:#667085;">Sin planilla publicada el paciente no puede pedir turno.
+        Solo puede pedir que le avisemos cuando se publique.</p>
     </div>
 
     <section class="card">
@@ -79,39 +83,11 @@
 
     </section>
 
-    <!-- PESTAÑA 2: EN ESPERA DE PLANILLA (DICIEMBRE) -->
-    <section class="card" style="background:#fffdf0;border-color:#faad14;">
-      <div class="row" style="border:0;padding-top:0">
-        <div>
-          <h3 style="margin:0;color:#d46b08;">2. Solicitudes para Diciembre — En espera de Planilla</h3>
-          <p style="margin:4px 0 0;font-size:12px;color:#874d00;">Pacientes que ya enviaron su solicitud. Se asignarán
-            bloque en cuanto Jefatura cargue la planilla de Diciembre.</p>
-        </div>
-        <span class="badge blue">3 EN ESPERA DE PLANILLA</span>
-      </div>
-
-      <div class="row">
-        <div><strong>1. SOL-2026-11880 • Ana R. — Psicología</strong><br><span style="color:#667085">Orden SM-8475 •
-            Solicitud para Diciembre (Turno Mañana)</span></div>
-        <span class="badge blue">EN ESPERA DE PLANILLA</span>
-      </div>
-      <div class="row">
-        <div><strong>2. SOL-2026-11884 • Carlos M. — Psiquiatría</strong><br><span style="color:#667085">Orden SM-8480 •
-            Solicitud para Diciembre (Control mensual)</span></div>
-        <span class="badge blue">EN ESPERA DE PLANILLA</span>
-      </div>
-      <div class="row">
-        <div><strong>3. SOL-2026-11889 • Lucía F. — Psicología</strong><br><span style="color:#667085">Orden SM-8482 •
-            Solicitud para Diciembre (Terapia semanal)</span></div>
-        <span class="badge blue">EN ESPERA DE PLANILLA</span>
-      </div>
-    </section>
-
-    <!-- PESTAÑA 3: TURNOS CONFIRMADOS (PLANILLA NOVIEMBRE) -->
+    <!-- PESTAÑA 2: TURNOS CONFIRMADOS (PLANILLA NOVIEMBRE) -->
     <section class="card">
       <div class="row" style="border:0;padding-top:0">
         <div>
-          <h3 style="margin:0;">3. Turnos Confirmados — Planilla Noviembre</h3>
+          <h3 style="margin:0;">2. Turnos Confirmados — Planilla Noviembre</h3>
           <p style="margin:4px 0 0;font-size:12px;color:#667085;">Pacientes con turno firme y QR habilitado para
             consultorio.</p>
         </div>
@@ -160,6 +136,12 @@
       </div>
       <div class="row">
         <div><strong>Dra. Benítez — Psiquiatría — Consultorio 3: planilla próxima, sin bloques abiertos</strong><br><span style="color:#667085">Sin bloques abiertos por ahora</span></div><span class="badge yellow">PLANILLA PRÓXIMA</span>
+      </div>
+      <!-- BLOQUE DE DICIEMBRE: aparece recién cuando se publica la planilla -->
+      <div class="row hidden" id="fila-bloque-dic">
+        <div><strong>Jueves 17/12/2026 — 13:00 hs — Lic. Méndez (Consultorio 17)</strong><br><span
+            style="color:#667085"><span id="cupos-dic">0 de 12 ocupados • 12 libres</span></span></div><span
+          class="badge green">ABIERTO</span>
       </div>
       <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
         <button class="btn-primary" style="width:auto;flex:1"
