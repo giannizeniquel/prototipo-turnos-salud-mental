@@ -33,8 +33,6 @@ const DEFAULT = {
     turnoDicConfirmado: false,
     protocoloDic: '2026-11890',
     cuposDic: 12,
-    // Auto Check-in para el día del turno
-    llegadaGianni: 'sin_aviso', // 'sin_aviso' | 'en_sala' | 'demorado'
     pacienteNota: '', // nota opcional en curso (borrador protegido)
 };
 
@@ -92,17 +90,6 @@ function render() {
 
     const kpiTurno = document.getElementById('kpi-turno-confirmado');
     if (kpiTurno) kpiTurno.querySelector('b').textContent = S.turnoConfirmado ? '1' : '0';
-
-    const checkinFeedback = document.getElementById('checkin-feedback');
-    if (checkinFeedback) {
-        if (S.llegadaGianni === 'en_sala') {
-            checkinFeedback.innerHTML = '<span style="color:#067647;font-weight:600;">✅ Avisaste que ya estás en sala de espera. La Lic. Méndez ya lo ve en su consultorio.</span>';
-        } else if (S.llegadaGianni === 'demorado') {
-            checkinFeedback.innerHTML = '<span style="color:#b54708;font-weight:600;">⏱ Avisaste demora al consultorio. Se llamará a otro paciente primero para que no pierdas tu lugar.</span>';
-        } else {
-            checkinFeedback.innerHTML = '';
-        }
-    }
 
     const recordatorio = document.getElementById('recordatorio-guardia');
     if (recordatorio) recordatorio.classList.toggle('hidden', S.controlRealizado);
@@ -163,16 +150,8 @@ function render() {
             badgeAtendiendo.textContent = 'ATENDIDO';
             badgeAtendiendo.className = 'badge green';
         } else if (S.turnoConfirmado && !S.atendidoGianni) {
-            if (S.llegadaGianni === 'en_sala') {
-                badgeAtendiendo.textContent = '🟢 EN SALA (Presente)';
-                badgeAtendiendo.className = 'badge green';
-            } else if (S.llegadaGianni === 'demorado') {
-                badgeAtendiendo.textContent = '⏱ AVISÓ DEMORA';
-                badgeAtendiendo.className = 'badge yellow';
-            } else {
-                badgeAtendiendo.textContent = 'ATENDIENDO';
-                badgeAtendiendo.className = 'badge yellow';
-            }
+            badgeAtendiendo.textContent = 'ATENDIENDO';
+            badgeAtendiendo.className = 'badge yellow';
         } else {
             // Sin aprobación del turno no hay atención posible: sin badge de consulta
             badgeAtendiendo.classList.add('hidden');
@@ -277,18 +256,11 @@ window.SM = {
             render();
         }
     },
-    marcarLlegada(estado) {
-        if (!(S.turnoConfirmado && !S.atendidoGianni)) return;
-        S.llegadaGianni = estado;
-        save(S);
-        render();
-    },
     cancelarTurno() {
         if (S.turnoConfirmado && !S.atendidoGianni && confirm('¿Cancelar el turno TUR-2026-11873 de Gianni Ejemplo?')) {
             S.turnoConfirmado = false;
             S.solicitudEnviada = false;
             S.bandejaGianni = 'pendiente';
-            S.llegadaGianni = 'sin_aviso';
             S.cuposJueves = S.cuposJueves + 1; // Libera cupo
             save(S);
             alert('Turno cancelado. Se liberó el cupo del Jueves (+1 libre) y la orden SM-8472 de Gianni sigue vigente.');

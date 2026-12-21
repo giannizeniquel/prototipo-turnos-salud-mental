@@ -10,7 +10,7 @@ Prototipo navegable del flujo **Paciente → Administrativa → Profesional** pa
 
 Como el carpintero que muestra el boceto del mueble antes de construirlo: para que la jefa de servicio vea el sistema andando, aunque sea con datos de ejemplo, y diga qué cambiar antes de construir el sistema real.
 
-Si la jefa aprueba el flujo, se construye el sistema real en Symfony + PostgreSQL integrado a TGD.
+Si la jefa aprueba el flujo, se construye el sistema real en Symfony + PostgreSQL + Twig + Tailwind + HTMX. Login paciente propio y Google en Fase 1. TGD queda como Fase 2 opcional, sujeto a validación con ECOM y sistemas.
 
 ## Cómo verlo
 
@@ -126,7 +126,7 @@ Flujo 0 termina donde empieza Flujo 1. Ana R. es una paciente que acaba de salir
 - Mover turno y liberar cupo: de Jueves 19/11 a Martes 24/11.
 - Ver agenda por bloques: Jueves 19/11 8 de 12, Martes 24/11 10 de 12, Jueves 17/12 (aparece al publicar la planilla; al confirmar Gianni queda 1 de 12 ocupados y 11 libres).
 - Crear nuevo bloque: día, horario, profesional, cupo máximo.
-- Cancelar bloque entero: avisa a los 12 y los deja para reubicar, no cancela de a uno.
+- Cancelar bloque entero: avisa a los 8 y los deja para reubicar, no cancela de a uno.
 - Ver órdenes recientes: SM-8472, SM-8480, SM-8301.
 
 **Qué debe hacer:**
@@ -149,7 +149,7 @@ Flujo 0 termina donde empieza Flujo 1. Ana R. es una paciente que acaba de salir
 
 **Qué puede hacer:**
 
-- Ver lista de hoy: Jueves 19/11, a las 13:00 hs, 8 citados, 4 ya atendidos, 3 en espera, 1 no vino.
+- Ver lista de hoy: Jueves 19/11, a las 13:00 hs, 8 citados, 4 ya atendidos, 3 por atender, 1 no vino.
 - Ver pacientes de hoy con orden y hora de llegada.
 - Atender a Gianni (solo con turno confirmado y no atendido), marcar ATENDIENDO.
 - Elegir qué pasó en consulta: Control realizado necesita nueva orden (Alta y Derivación no disponibles en esta demo).
@@ -222,8 +222,7 @@ Gianni ya está en el paso 2 de ese ejemplo, con SM-8472. Cuando la Lic. Méndez
 
 ## Próximo paso
 
-Si la jefa aprueba el flujo, el sistema real se construye con:
-Symfony monolith + PostgreSQL + Twig + Tailwind + HTMX + Turbo + Mercure (2 topics), integrado a TGD, con servicio como entidad configurable.
+Si la jefa aprueba el flujo, el sistema real se construye con Symfony + PostgreSQL + Twig + Tailwind + HTMX, con servicio como entidad configurable. Login paciente propio y Google en Fase 1. TGD queda como Fase 2 opcional, sujeto a validación con ECOM y sistemas.
 
 ---
 
